@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Allura, Nunito_Sans } from "next/font/google";
+import { Fraunces, Work_Sans } from "next/font/google";
 import "./globals.css";
 import { PREMIERE_LONG } from "@/lib/config";
 
-// Czcionka „pisana ręcznie” w nagłówkach — zmiana na inną to jedna linia tutaj.
-const script = Allura({
+const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
-  weight: "400",
-  variable: "--font-script",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const sans = Nunito_Sans({
+const workSans = Work_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "600", "700"],
-  variable: "--font-sans",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-work-sans",
   display: "swap",
 });
 
@@ -23,9 +23,13 @@ export const metadata: Metadata = {
   description: `Stwórz swój bezpieczny zakątek. E-book i audiobook „Dom Wszędzie”. Premiera ${PREMIERE_LONG}.`,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="pl" className={`${script.variable} ${sans.variable}`}>
+    <html lang="pl" className={`${fraunces.variable} ${workSans.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

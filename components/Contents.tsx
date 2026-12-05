@@ -1,5 +1,3 @@
-import Section from "./Section";
-
 const points = [
   {
     title: "Jak zamienić zwykłe mieszkanie w miejsce, do którego chce się wracać.",
@@ -25,41 +23,47 @@ const points = [
 
 export default function Contents() {
   return (
-    <Section tone="light">
-      <div className="mx-auto flex max-w-content flex-col gap-12 lg:flex-row lg:gap-20">
-        <div className="lg:flex-[0_0_360px]">
+    <section className="bg-cream px-6 py-20 md:px-16 lg:px-[120px] lg:py-32">
+      <div className="mx-auto flex max-w-content flex-col gap-10 lg:flex-row lg:gap-24">
+        <div className="lg:flex-[0_0_320px]">
           <div className="kicker">W środku</div>
-          <h2 className="mt-3 font-script text-6xl leading-[0.95] text-ink md:text-7xl">
-            Co odkryjesz w „Domu Wszędzie”?
+          <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl">
+            Co odkryjesz
+            <br />w „Domu Wszędzie”?
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-xs text-base leading-relaxed text-muted">
             Dom to nie tylko przestrzeń, którą urządzamy. To przestrzeń, która każdego dnia wpływa na
             to, jak się czujemy, odpoczywamy i żyjemy.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-muted">
+          <p className="mt-4 max-w-xs text-base leading-relaxed text-muted">
             „Dom Wszędzie” pomoże Ci zrozumieć tę zależność i odkryć, jak za pomocą świadomych, często
             niewielkich zmian stworzyć miejsce, które naprawdę Ci służy.
           </p>
         </div>
-        <div className="flex max-w-2xl flex-1 flex-col gap-8">
-          {points.map((p, i) => (
-            <div key={p.title} className="border-b border-line pb-8 last:border-b-0">
-              <div className="flex items-baseline gap-5">
-                <span className="font-script text-4xl text-crimson">
+        <div className="flex max-w-2xl flex-1 flex-col gap-6">
+          {points.map((point, i) => (
+            <div key={point.title}>
+              <div className="flex items-baseline gap-6">
+                <span className="font-serif text-xl italic text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-lg font-semibold leading-snug text-ink">{p.title}</h3>
+                <div>
+                  <h3 className="text-lg font-medium leading-snug text-ink">{point.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{point.text}</p>
+                </div>
               </div>
-              <p className="mt-2 pl-[3.2rem] leading-relaxed text-ink-soft">{p.text}</p>
+              <hr className="hair mt-6" />
             </div>
           ))}
-          <div className="text-lg leading-relaxed text-ink-soft">
+          <div className="mt-2 flex flex-col gap-1 text-lg leading-relaxed text-ink-soft">
             <p>Nie potrzebujesz kolejnego poradnika o idealnych wnętrzach.</p>
             <p>Potrzebujesz wiedzy, jak stworzyć przestrzeń, w której będzie Ci po prostu dobrze.</p>
-            <p className="mt-3 font-script text-4xl text-crimson">I właśnie po to powstał „Dom Wszędzie”.</p>
+            <p className="mt-3 font-serif text-xl italic text-accent-deep">
+              I właśnie po to powstał „Dom Wszędzie”.
+            </p>
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
