@@ -68,13 +68,18 @@ export async function sendPreorderConfirmation(opts: {
   product: ProductKey;
   amountPln: number;
   consentAt?: string;
+  afterPremiere?: boolean;
 }) {
   const name = PRODUCTS[opts.product].name;
   const html = layout(`
-<p>Dziękuję za zamówienie w przedsprzedaży!</p>
+<p>Dziękuję za zamówienie${opts.afterPremiere ? "" : " w przedsprzedaży"}!</p>
 <p>Twoje zamówienie: <strong>${esc(name)}</strong> — ${opts.amountPln} zł.</p>
-<p>Premiera „Dom Wszędzie” to <strong>${PREMIERE_LONG}</strong>. Tego dnia wyślę Ci na ten adres
-osobnego maila z linkiem do pobrania. Nie musisz nic więcej robić.</p>
+${
+    opts.afterPremiere
+      ? `<p>Link do pobrania wyślę Ci na ten adres osobnym mailem najpóźniej w ciągu doby. Nie musisz nic więcej robić.</p>`
+      : `<p>Premiera „Dom Wszędzie” to <strong>${PREMIERE_LONG}</strong>. Tego dnia wyślę Ci na ten adres
+osobnego maila z linkiem do pobrania. Nie musisz nic więcej robić.</p>`
+  }
 <p>Jeśli nie zobaczysz go w skrzynce, zajrzyj do folderu „Oferty” albo „Spam”.</p>
 <p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(opts.orderId.slice(-12))}</p>
 ${consentBlock(opts.consentAt)}`);

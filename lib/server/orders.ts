@@ -1,6 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
-import { isPreorder, isProductKey, type ProductKey } from "@/lib/config";
+import { PRODUCTS, isPreorder, isProductKey, type ProductKey } from "@/lib/config";
+import { env } from "./env";
 import { sendDownloadLinks, sendDownloadLinksBatch, sendPreorderConfirmation } from "./mail";
 import { ORDER_SOURCE, stripe } from "./stripe";
 
@@ -35,6 +36,12 @@ function toOrder(session: Stripe.Checkout.Session): Order | null {
   };
 }
 
+// Czy wszystkie pliki tego produktu są już wgrane (FILE_*_URL ustawione)?
+// Dopóki nie, nie wysyłamy linków — klient nie dostanie niedziałającego linku.
+function filesReady(product: ProductKey): boolean {
+  return PRODUCTS[product].files.every((f) => env.fileUrl(f));
+}
+
 async function mark(order: Order, key: "confirmation_sent_at" | "delivered_at") {
   await stripe().paymentIntents.update(order.paymentIntent.id, {
     metadata: { [key]: new Date().toISOString() },
@@ -61,6 +68,18 @@ export async function handlePaidSession(sessionId: string) {
       consentAt: order.consentAt,
     });
     await mark(order, "confirmation_sent_at");
+  } else if (!filesReady(order.product)) {
+    // Po premierze, ale pliku jeszcze nie ma: potwierdzenie teraz, link dośle codzienna wysyłka.
+    if (meta.confirmation_sent_at) return;
+    await sendPreorderConfirmation({
+      to: order.email,
+      orderId: order.id,
+      product: order.product,
+      amountPln: order.amountPln,
+      consentAt: order.consentAt,
+      afterPremiere: true,
+    });
+    await mark(order, "confirmation_sent_at");
   } else {
     if (meta.delivered_at) return;
     await sendDownloadLinks({
@@ -77,7 +96,7 @@ export async function handlePaidSession(sessionId: string) {
 // Wysyła najwyżej `limit` maili za jednym razem (paczkami po 100); resztę dośle przy
 // kolejnym uruchomieniu.
 export async function deliverPendingOrders(limit: number) {
-  const result = { sent: 0, failed: 0, remaining: 0 };
+  const result = { sent: 0, failed: 0, remaining: 0, waitingForFiles: 0 };
   if (isPreorder()) return result;
 
   const pending: Order[] = [];
@@ -88,6 +107,10 @@ export async function deliverPendingOrders(limit: number) {
   })) {
     const order = toOrder(session);
     if (!order || order.paymentIntent.metadata.delivered_at) continue;
+    if (!filesReady(order.product)) {
+      result.waitingForFiles++;
+      continue;
+    }
     if (pending.length < limit) pending.push(order);
     else result.remaining++;
   }
