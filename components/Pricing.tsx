@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { PREMIERE_LONG, PRICES, type ProductKey } from "@/lib/config";
 
 type Props = {
@@ -34,6 +37,38 @@ const tiers: {
 ];
 
 export default function Pricing({ preorderMode }: Props) {
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [acceptDigital, setAcceptDigital] = useState(false);
+  const [loading, setLoading] = useState<ProductKey | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function buy(product: ProductKey) {
+    setError(null);
+    if (!acceptTerms || !acceptDigital) {
+      setError("Zaznacz obie zgody poniżej, żeby przejść do płatności.");
+      document.getElementById("zgody")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setLoading(product);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product, acceptTerms, acceptDigital }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || "Błąd płatności");
+      window.location.href = data.url;
+    } catch (e) {
+      setError(
+        e instanceof Error && e.message
+          ? e.message
+          : "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+      );
+      setLoading(null);
+    }
+  }
+
   return (
     <section id="wybierz" className="bg-white px-6 py-20 md:px-16 lg:px-[120px] lg:py-32">
       <div className="mx-auto flex max-w-content flex-col items-center gap-14">
@@ -76,19 +111,65 @@ export default function Pricing({ preorderMode }: Props) {
                 </div>
                 <button
                   type="button"
-                  className={`mt-2 justify-center ${tier.featured ? "btn-accent" : "btn-outline"}`}
+                  onClick={() => buy(tier.key)}
+                  disabled={loading !== null}
+                  className={`mt-auto justify-center disabled:cursor-wait disabled:opacity-60 ${
+                    tier.featured ? "btn-accent" : "btn-outline"
+                  }`}
                 >
-                  {tier.cta}
+                  {loading === tier.key ? "Przechodzę do płatności…" : tier.cta}
                 </button>
               </div>
             );
           })}
         </div>
 
+        <fieldset id="zgody" className="flex w-full max-w-2xl flex-col gap-3 text-sm text-ink-soft">
+          <legend className="sr-only">Zgody wymagane do zakupu</legend>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+            />
+            <span>
+              Akceptuję{" "}
+              <a href="/regulamin" target="_blank" className="text-accent-deep underline">
+                Regulamin
+              </a>{" "}
+              i zapoznałam/em się z{" "}
+              <a href="/polityka-prywatnosci" target="_blank" className="text-accent-deep underline">
+                Polityką prywatności
+              </a>
+              .
+            </span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={acceptDigital}
+              onChange={(e) => setAcceptDigital(e.target.checked)}
+              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+            />
+            <span>
+              Żądam dostarczenia treści cyfrowej przed upływem 14 dni od zawarcia umowy i przyjmuję do
+              wiadomości, że po jej dostarczeniu tracę prawo do odstąpienia od umowy.
+            </span>
+          </label>
+          {error && (
+            <p role="alert" className="font-medium text-accent-deep">
+              {error}
+            </p>
+          )}
+        </fieldset>
+
         <p className="text-center text-sm text-muted">
           {preorderMode
-            ? `Kupujesz teraz — swoją wersję otrzymasz w dniu premiery, ${PREMIERE_LONG}.`
+            ? `Kupujesz teraz — swoją wersję otrzymasz e-mailem w dniu premiery, ${PREMIERE_LONG}.`
             : "Po opłaceniu zamówienia otrzymasz swoją wersję na adres e-mail."}
+          <br />
+          Płatność BLIK, Przelewy24 lub kartą.
         </p>
       </div>
     </section>

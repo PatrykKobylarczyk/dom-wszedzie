@@ -1,0 +1,136 @@
+import "server-only";
+import { createHash } from "crypto";
+import {
+  FILE_LABELS,
+  PREMIERE_LONG,
+  PRODUCTS,
+  type FileKey,
+  type ProductKey,
+} from "@/lib/config";
+import { SELLER } from "@/lib/seller";
+import { env } from "./env";
+import { createDownloadToken } from "./downloadToken";
+
+// Wysyłka przez Resend (resend.com). Klucz API i adres nadawcy w zmiennych środowiskowych.
+// RESEND_API_URL tylko do testów lokalnych (atrapa API); w produkcji nieustawione.
+const RESEND = process.env.RESEND_API_URL || "https://api.resend.com";
+
+async function send(to: string, subject: string, html: string, idempotencyKey: string) {
+  const res = await fetch(`${RESEND}/emails`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.resendApiKey()}`,
+      "Content-Type": "application/json",
+      // Resend nie wyśle drugi raz maila z tym samym kluczem (np. przy ponowionym webhooku).
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({
+      from: env.mailFrom(),
+      to: [to],
+      reply_to: env.mailReplyTo(),
+      subject,
+      html,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  }
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function layout(body: string): string {
+  return `<!doctype html><html lang="pl"><body style="margin:0;background:#FAF6F1;font-family:Georgia,'Times New Roman',serif;color:#1C1815">
+<div style="max-width:560px;margin:0 auto;padding:40px 24px">
+<div style="font-size:28px;font-style:italic;margin-bottom:24px">Dom Wszędzie</div>
+<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#3E3830">${body}</div>
+<div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#6B6459;margin-top:40px;border-top:1px solid #E8E1D8;padding-top:16px">
+Danuta Stefankiewicz — „Dom Wszędzie”<br>W razie pytań napisz na ${SELLER.email}.<br><br>
+Sprzedawca: ${SELLER.fullName}, ${SELLER.address}, NIP ${SELLER.nip}, KRS ${SELLER.krs}.
+</div></div></body></html>`;
+}
+
+// Potwierdzenie zawarcia umowy i zgody na dostarczenie treści cyfrowej (trwały nośnik, § 3 i § 5 regulaminu).
+function consentBlock(consentAt: string | undefined) {
+  const when = consentAt
+    ? new Date(consentAt).toLocaleString("pl-PL", { timeZone: "Europe/Warsaw" })
+    : "przy składaniu zamówienia";
+  return `<p style="font-size:14px;color:#6B6459">Potwierdzamy, że ${esc(when)} zaakceptowałaś/eś
+<a href="${env.siteUrl()}/regulamin" style="color:#8F3E54">Regulamin</a> oraz zażądałaś/eś dostarczenia
+treści cyfrowej przed upływem 14 dni od zawarcia umowy, przyjmując do wiadomości, że po jej
+dostarczeniu tracisz prawo do odstąpienia od umowy.</p>`;
+}
+
+export async function sendPreorderConfirmation(opts: {
+  to: string;
+  orderId: string;
+  product: ProductKey;
+  amountPln: number;
+  consentAt?: string;
+}) {
+  const name = PRODUCTS[opts.product].name;
+  const html = layout(`
+<p>Dziękuję za zamówienie w przedsprzedaży!</p>
+<p>Twoje zamówienie: <strong>${esc(name)}</strong> — ${opts.amountPln} zł.</p>
+<p>Premiera „Dom Wszędzie” to <strong>${PREMIERE_LONG}</strong>. Tego dnia wyślę Ci na ten adres
+osobnego maila z linkiem do pobrania. Nie musisz nic więcej robić.</p>
+<p>Jeśli nie zobaczysz go w skrzynce, zajrzyj do folderu „Oferty” albo „Spam”.</p>
+<p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(opts.orderId.slice(-12))}</p>
+${consentBlock(opts.consentAt)}`);
+  await send(opts.to, "Potwierdzenie zamówienia — „Dom Wszędzie”", html, `confirm-${opts.orderId}`);
+}
+
+function downloadEmail(orderId: string, product: ProductKey, consentAt?: string) {
+  const links = PRODUCTS[product].files
+    .map((f: FileKey) => {
+      const url = `${env.siteUrl()}/api/download?t=${createDownloadToken(orderId, f)}`;
+      return `<p><a href="${url}" style="display:inline-block;background:#B85C74;color:#fff;text-decoration:none;padding:14px 24px;border-radius:2px">Pobierz: ${esc(FILE_LABELS[f])}</a></p>`;
+    })
+    .join("");
+  return {
+    subject: "Twój „Dom Wszędzie” — link do pobrania",
+    html: layout(`
+<p>„Dom Wszędzie” jest już Twój.</p>
+<p>Poniżej link do pobrania. Link działa przez rok, więc możesz wrócić do tego maila później.</p>
+${links}
+<p>Miłej lektury — i niech to będzie początek miejsca, w którym naprawdę czujesz się u siebie.</p>
+<p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(orderId.slice(-12))}</p>
+${consentBlock(consentAt)}`),
+  };
+}
+
+export async function sendDownloadLinks(opts: {
+  to: string;
+  orderId: string;
+  product: ProductKey;
+  consentAt?: string;
+}) {
+  const { subject, html } = downloadEmail(opts.orderId, opts.product, opts.consentAt);
+  await send(opts.to, subject, html, `deliver-${opts.orderId}`);
+}
+
+// Do 100 maili w jednym wywołaniu Resend (wysyłka w dniu premiery).
+export async function sendDownloadLinksBatch(
+  orders: { to: string; orderId: string; product: ProductKey; consentAt?: string }[],
+) {
+  if (orders.length === 0) return;
+  if (orders.length > 100) throw new Error("Resend batch: maksymalnie 100 maili naraz");
+  const res = await fetch(`${RESEND}/emails/batch`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.resendApiKey()}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": `deliver-batch-${createHash("sha256").update(orders.map((o) => o.orderId).join(",")).digest("hex")}`,
+    },
+    body: JSON.stringify(
+      orders.map((o) => ({
+        from: env.mailFrom(),
+        to: [o.to],
+        reply_to: env.mailReplyTo(),
+        ...downloadEmail(o.orderId, o.product, o.consentAt),
+      })),
+    ),
+  });
+  if (!res.ok) throw new Error(`Resend batch ${res.status}: ${await res.text()}`);
+}

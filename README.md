@@ -22,16 +22,40 @@ Strona wystartuje pod `http://localhost:3000`.
 - `tailwind.config.ts` — paleta (`ink`, `cream`, `accent`…) i fonty (Fraunces + Work Sans przez `next/font/google`).
 - `public/book-cover.jpg` — okładka książki użyta w sekcji hero.
 
+## Sprzedaż: płatności i wysyłka
+
+Jak to działa:
+
+1. Klient zaznacza dwie zgody (regulamin + dostarczenie treści cyfrowej) i klika „Kupuję…”.
+2. `app/api/checkout` tworzy płatność Stripe Checkout (cena liczona na serwerze: przedsprzedaż albo po premierze)
+   i przekierowuje na stronę płatności (BLIK, Przelewy24, karta).
+3. Po płatności Stripe woła `app/api/stripe/webhook`:
+   - przed premierą — mail z potwierdzeniem zamówienia i zgody,
+   - po premierze — od razu mail z linkiem do pobrania.
+4. Od dnia premiery `app/api/cron/deliver` (Vercel Cron, codziennie ok. 8:05) wysyła linki do pobrania
+   wszystkim zamówieniom z przedsprzedaży. Można też uruchomić ręcznie (patrz komentarz w pliku).
+5. Link z maila (`app/api/download`) jest podpisany, ważny rok, i przekierowuje do pliku.
+
+Zamówienia i stan wysyłki są trzymane w Stripe (metadane płatności), bez osobnej bazy danych.
+
+### Uruchomienie (jednorazowo)
+
+1. **Stripe** (konto TRANQUILO GROUP): włączyć BLIK, Przelewy24 i karty (Settings → Payment methods),
+   dodać webhook `https://<domena>/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`
+   i `checkout.session.async_payment_succeeded`.
+2. **Resend**: konto, zweryfikowana domena nadawcy (rekordy DNS), klucz API.
+3. **Pliki**: wgrać e-book i audiobook (np. Vercel Blob) i wpisać adresy w `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL`.
+4. **Vercel → Settings → Environment Variables**: wszystkie zmienne z `.env.example`.
+
+Do testów lokalnych `STRIPE_API_URL` i `RESEND_API_URL` mogą wskazywać atrapy API — w produkcji ich nie ustawiamy.
+
 ## Co jeszcze do zrobienia przed publikacją
 
 - **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 17.12.2026).
-- **Płatności** — przyciski CTA są na razie wizualne, bez integracji (zgodnie z ustaleniami). Do podłączenia:
-  Stripe / Przelewy24 / PayU, w zależności od wybranego dostawcy.
-- **Automatyczne potwierdzenie zakupu** — razem z integracją płatności.
 - **Fragmenty** — linki „Czytaj fragment” / „Posłuchaj fragmentu” w `AuthorNote.tsx` prowadzą na razie donikąd (`#fragment`),
   trzeba podpiąć realne pliki/podglądy.
 - **Zdjęcie autorki** — obecnie placeholder w `AboutAuthor.tsx`, do podmiany na plik w `public/`.
-- **FAQ** — dwie odpowiedzi (format e-booka, sposób dostawy audiobooka) czekają na doprecyzowanie.
-- **Regulamin / polityka prywatności / kontakt** — strony w stopce (`/regulamin`, `/polityka-prywatnosci`, `/kontakt`)
-  jeszcze nie istnieją, linki są przygotowane pod przyszłe podstrony.
+- **FAQ** — odpowiedź o formacie e-booka (PDF / EPUB) czeka na doprecyzowanie.
+- **Regulamin / polityka prywatności** — `app/regulamin`, `app/polityka-prywatnosci` (dane sprzedawcy w `lib/seller.ts`).
+  Data wejścia w życie regulaminu: stała `EFFECTIVE_DATE` w `app/regulamin/page.tsx`.
 - **Przełącznik PRZEDSPRZEDAŻ → KUP TERAZ** — automatyczny, według `PREMIERE_AT` w `lib/config.ts`.
