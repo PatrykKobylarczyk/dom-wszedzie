@@ -25,7 +25,7 @@ Strona wystartuje pod `http://localhost:3000`.
 
 ## Co jeszcze do zrobienia przed publikacją
 
-- **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 6.12.2026).
+- **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 15.12.2026).
 - **Płatności** — przyciski CTA są na razie wizualne, bez integracji (zgodnie z ustaleniami). Do podłączenia:
   Stripe / Przelewy24 / PayU, w zależności od wybranego dostawcy.
 - **Automatyczne potwierdzenie zakupu** — razem z integracją płatności.
