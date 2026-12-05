@@ -1,20 +1,22 @@
-import Section from "./Section";
-
 export default function AboutAuthor() {
   return (
-    <Section tone="dark">
-      <div className="mx-auto flex max-w-content flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-20">
-        <div className="flex h-60 w-60 flex-none items-center justify-center rounded-full border border-white/25 bg-white/[0.06]">
-          <span className="text-center text-xs uppercase tracking-wider text-white/60">
-            Zdjęcie
-            <br />
-            autorki
-          </span>
+    <section className="bg-white px-6 py-20 md:px-16 lg:px-[120px] lg:py-32">
+      <div className="mx-auto flex max-w-content flex-col items-center gap-10 text-center lg:flex-row lg:items-start lg:gap-20 lg:text-left">
+        <div className="flex flex-[0_0_240px] justify-center">
+          <div className="flex h-60 w-60 items-center justify-center rounded-full border border-line bg-accent-soft">
+            <span className="text-center text-xs uppercase tracking-wider text-accent">
+              Zdjęcie
+              <br />
+              autorki
+            </span>
+          </div>
         </div>
         <div className="max-w-2xl">
           <div className="kicker">O autorce</div>
-          <h2 className="mb-6 mt-2 font-script text-6xl text-white">Danuta Stefankiewicz</h2>
-          <div className="flex flex-col gap-4 text-base leading-relaxed text-white/80 md:text-lg">
+          <h2 className="mb-6 mt-3 font-serif text-3xl font-medium text-ink">
+            Danuta Stefankiewicz
+          </h2>
+          <div className="flex flex-col gap-4 text-base leading-relaxed text-ink-soft md:text-lg">
             <p>
               Absolwentka Dziennikarstwa i Komunikacji Społecznej Uniwersytetu Łódzkiego, plastyczka,
               zawodowo związana wcześniej z „Gazetą Wyborczą” i Onet.pl. Licencjonowana agentka
@@ -40,7 +42,7 @@ export default function AboutAuthor() {
               W swojej pracy łączy wrażliwość estetyczną, umiejętność opowiadania historii i
               praktyczną wiedzę o tworzeniu przestrzeni.
             </p>
-            <p className="font-script text-4xl text-sky">
+            <p className="italic text-accent-deep">
               Z tej nieoczywistej perspektywy narodził się „Dom Wszędzie” — książka, w której
               doświadczenie zawodowe spotyka się z refleksją nad tym, co sprawia, że czujemy się
               bezpieczni, spokojni i naprawdę u siebie.
@@ -48,6 +50,6 @@ export default function AboutAuthor() {
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

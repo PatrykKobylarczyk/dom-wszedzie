@@ -22,6 +22,7 @@ export default function Home() {
   return (
     <main>
       <Hero preorderMode={preorderMode} onCtaClick={goToPricing} />
+      <hr className="hair" />
       <ProblemSection onCtaClick={goToPricing} />
       <AboutBook />
       <ForWhom />
@@ -31,6 +32,7 @@ export default function Home() {
       <AboutAuthor />
       <FAQ />
       <FinalCTA preorderMode={preorderMode} />
+      <hr className="hair" />
       <Footer />
     </main>
   );

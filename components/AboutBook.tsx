@@ -1,19 +1,17 @@
-import Section from "./Section";
-
 export default function AboutBook() {
   return (
-    <Section tone="light" id="o-ksiazce">
-      <div className="mx-auto flex max-w-content flex-col gap-10 lg:flex-row lg:gap-20">
-        <div className="lg:flex-[0_0_340px]">
+    <section id="o-ksiazce" className="bg-cream px-6 py-20 md:px-16 lg:px-[120px] lg:py-32">
+      <div className="mx-auto flex max-w-content flex-col gap-10 lg:flex-row lg:gap-24">
+        <div className="lg:flex-[0_0_320px]">
           <div className="kicker">O książce</div>
-          <h2 className="mt-3 font-script text-6xl leading-[0.95] text-ink md:text-7xl">
+          <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl">
             O czym jest
             <br />
             „Dom Wszędzie”?
           </h2>
         </div>
         <div className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink-soft">
-          <p className="text-xl font-semibold text-ink">
+          <p className="font-serif text-xl italic text-ink">
             Dlaczego w jednych miejscach czujemy, że pasujemy, a w innych nie potrafimy odnaleźć
             spokoju, choć pozornie niczego nam nie brakuje?
           </p>
@@ -26,7 +24,7 @@ export default function AboutBook() {
           <p>
             Kupujemy metry kwadratowe, ale tak naprawdę szukamy czegoś, czego nie można zmierzyć.
           </p>
-          <p className="font-script text-4xl leading-tight text-crimson">
+          <p className="font-serif text-xl italic text-accent-deep">
             Bezpieczeństwa. Bliskości. Spokoju. Poczucia przynależności. Miejsca, w którym nie
             musimy niczego udowadniać.
           </p>
@@ -44,16 +42,17 @@ export default function AboutBook() {
             Nie musisz mieć własnego mieszkania, wielkiego budżetu ani idealnego wnętrza, żeby
             poczuć się dobrze.
           </p>
-          <p className="border-l-2 border-crimson pl-6 text-xl font-semibold text-ink">
+          <p>
             Bo dom nie zaczyna się od własności. Zaczyna się od poczucia, że gdzieś na świecie jest
             miejsce, w którym możesz odetchnąć.
           </p>
-          <p>
-            „Dom Wszędzie” to książka o przestrzeni. Ale jeszcze bardziej o każdym z nas. Bo każdy
-            potrzebuje domu.
+          <p className="mt-2 border-l-2 border-accent pl-6 font-serif text-xl italic text-ink">
+            „Dom Wszędzie” to książka o przestrzeni.
+            <br />
+            Ale jeszcze bardziej o każdym z nas. Bo każdy potrzebuje domu.
           </p>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
