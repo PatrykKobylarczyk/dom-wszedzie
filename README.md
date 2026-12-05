@@ -24,7 +24,7 @@ Strona wystartuje pod `http://localhost:3000`.
 
 ## Co jeszcze do zrobienia przed publikacją
 
-- **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 15.12.2026).
+- **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 17.12.2026).
 - **Płatności** — przyciski CTA są na razie wizualne, bez integracji (zgodnie z ustaleniami). Do podłączenia:
   Stripe / Przelewy24 / PayU, w zależności od wybranego dostawcy.
 - **Automatyczne potwierdzenie zakupu** — razem z integracją płatności.
@@ -34,5 +34,4 @@ Strona wystartuje pod `http://localhost:3000`.
 - **FAQ** — dwie odpowiedzi (format e-booka, sposób dostawy audiobooka) czekają na doprecyzowanie.
 - **Regulamin / polityka prywatności / kontakt** — strony w stopce (`/regulamin`, `/polityka-prywatnosci`, `/kontakt`)
   jeszcze nie istnieją, linki są przygotowane pod przyszłe podstrony.
-- **Przełącznik PRZEDSPRZEDAŻ → KUP TERAZ** — obecnie ręczna flaga `preorderMode` w `app/page.tsx`
-  (ustawiona na `true`). W dniu premiery zmień na `false`, albo zastąp porównaniem daty.
+- **Przełącznik PRZEDSPRZEDAŻ → KUP TERAZ** — automatyczny, według `PREMIERE_AT` w `lib/config.ts`.
