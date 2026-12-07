@@ -2,15 +2,17 @@
 
 Stan: testy na kontach Patryka, potem przepięcie na konta Danuty / TRANQUILO GROUP.
 
-## Teraz (testy na podglądzie `poprawki-v2`)
-- [ ] Stripe: piaskownica, webhook na `https://<podgląd>/api/stripe/webhook`
+## Testy na podglądzie `poprawki-v2` — ZALICZONE 8.12.2026
+Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po premierze → wstrzymanie przy braku pliku.
+
+- [x] Stripe: piaskownica, webhook na `https://<podgląd>/api/stripe/webhook`
       (`checkout.session.completed`, `checkout.session.async_payment_succeeded`)
-- [ ] Vercel: zmienne tylko w **Preview** (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
+- [x] Vercel: zmienne tylko w **Preview** (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
       RESEND_API_KEY, MAIL_FROM, SITE_URL, DOWNLOAD_SECRET, CRON_SECRET, FILE_EBOOK_URL)
-- [ ] Usunąć testowy `STRIPE_WEBHOOK_SECRET` z **Production** (trafił tam przez pomyłkę)
-- [ ] Vercel: wyłączona ochrona podglądów (Deployment Protection), żeby Stripe dotarł do webhooka
-- [ ] **Resend: TYMCZASOWO konto Patryka**, nadawca `onboarding@resend.dev` (maile tylko na adres Patryka)
-- [ ] Test zakupu kartą 4242 4242 4242 4242 → mail z potwierdzeniem
+- [x] Usunąć testowy `STRIPE_WEBHOOK_SECRET` z **Production** (trafił tam przez pomyłkę)
+- [x] Vercel: wyłączona ochrona podglądów (Deployment Protection), żeby Stripe dotarł do webhooka
+- [x] **Resend: TYMCZASOWO konto Patryka**, nadawca `onboarding@resend.dev` (maile tylko na adres Patryka)
+- [x] Test zakupu kartą 4242 4242 4242 4242 → mail z potwierdzeniem
 
 ## Przed startem (przepięcie na konta Danuty)
 - [ ] **Resend: założyć konto Danuty** (Patryk w zespole), dodać i zweryfikować jej domenę w DNS,
@@ -19,6 +21,7 @@ Stan: testy na kontach Patryka, potem przepięcie na konta Danuty / TRANQUILO GR
 - [ ] Resend: plan darmowy ≈100 maili/dzień — przy >100 zamówieniach w przedsprzedaży
       wykupić płatny plan na miesiąc premiery
 - [ ] Stripe: weryfikacja konta zakończona; BLIK i Przelewy24 włączone na koncie produkcyjnym
+- [ ] Webhook produkcyjny: adres BEZ podwójnego ukośnika i bez `/` na końcu, na stałą domenę (nie adres pojedynczego wdrożenia)
 - [ ] Stripe produkcyjny: klucz `sk_live_…`, nowy webhook na docelową domenę, nowy `whsec_…`
 - [ ] Vercel: plan **Pro** (Hobby nie pozwala na sprzedaż)
 - [ ] Vercel: komplet zmiennych w **Production** (nowe sekrety, SITE_URL = docelowa domena)
@@ -28,7 +31,7 @@ Stan: testy na kontach Patryka, potem przepięcie na konta Danuty / TRANQUILO GR
 - [ ] Księgowa: VAT, faktury/paragony
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [ ] Prawdziwa płatność BLIK-iem za kilka zł + zwrot
-- [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` i testowy `FILE_EBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
+- [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` oraz testowe `FILE_EBOOK_URL` i `FILE_AUDIOBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
 - [ ] Scalić `poprawki-v2` do `main`
 
 ## Na premierę (17.12)
