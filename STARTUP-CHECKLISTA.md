@@ -25,7 +25,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Stripe produkcyjny: klucz `sk_live_…`, nowy webhook na docelową domenę, nowy `whsec_…`
 - [ ] Vercel: plan **Pro** (Hobby nie pozwala na sprzedaż)
 - [ ] Vercel: komplet zmiennych w **Production** (nowe sekrety, SITE_URL = docelowa domena)
-- [ ] Domena podpięta w Vercelu; zaktualizować `siteUrl` w `lib/seller.ts`
+- [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [ ] Format e-booka w FAQ (`components/FAQ.tsx`)
 - [ ] Księgowa: VAT, faktury/paragony

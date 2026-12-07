@@ -8,5 +8,5 @@ export const SELLER = {
   regon: "543814038",
   capital: "5 000 zł",
   email: "nieruchomoscidanuty@gmail.com",
-  siteUrl: "https://dom-wszedzie.vercel.app/",
+  siteUrl: "https://domwszedzie.pl/",
 };
