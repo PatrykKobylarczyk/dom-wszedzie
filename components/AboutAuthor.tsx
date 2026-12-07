@@ -1,14 +1,18 @@
+import Image from "next/image";
+
 export default function AboutAuthor() {
   return (
     <section className="bg-white px-6 py-20 md:px-16 lg:px-[120px] lg:py-32">
       <div className="mx-auto flex max-w-content flex-col items-center gap-10 text-center lg:flex-row lg:items-start lg:gap-20 lg:text-left">
         <div className="flex flex-[0_0_240px] justify-center">
-          <div className="flex h-60 w-60 items-center justify-center rounded-full border border-line bg-accent-soft">
-            <span className="text-center text-xs uppercase tracking-wider text-accent">
-              Zdjęcie
-              <br />
-              autorki
-            </span>
+          <div className="relative h-60 w-60 overflow-hidden rounded-full border border-line bg-accent-soft">
+            <Image
+              src="/danuta-stefankiewicz.jpg"
+              alt="Danuta Stefankiewicz"
+              fill
+              sizes="240px"
+              className="object-cover object-[50%_22%]"
+            />
           </div>
         </div>
         <div className="max-w-2xl">
