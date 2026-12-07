@@ -28,7 +28,7 @@ export default function AboutAuthor() {
               nieruchomości, łącząc wiedzę o przestrzeni z uważnością na ludzkie potrzeby i emocje.
             </p>
             <p>
-              Ma przyjemność współtworzyć markę Loft Me by Master House — biuro nieruchomości,
+              Ma przyjemność współtworzyć markę Loft Me by Mr. House — biuro nieruchomości,
               sprzedające tylko mieszkania, w których serce bije szybciej. To filozofia bliska jej
               przekonaniu, że wyjątkowość miejsca nie zawsze wynika z jego metrażu, lokalizacji czy
               ceny, ale przede wszystkim z emocji, które w nas wywołuje.
