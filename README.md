@@ -51,7 +51,7 @@ Do testów lokalnych `STRIPE_API_URL` i `RESEND_API_URL` mogą wskazywać atrapy
 
 ## Co jeszcze do zrobienia przed publikacją
 
-- **Ceny i data** — w `lib/config.ts` (77/77/99 zł w przedsprzedaży, 99/99/129 zł po premierze; premiera 17.12.2026).
+- **Ceny i data** — w `lib/config.ts` (89/89/139 zł w przedsprzedaży, 99/99/159 zł po premierze; premiera 17.12.2026).
 - **Fragmenty** — linki „Czytaj fragment” / „Posłuchaj fragmentu” w `AuthorNote.tsx` prowadzą na razie donikąd (`#fragment`),
   trzeba podpiąć realne pliki/podglądy.
 - **Zdjęcie autorki** — obecnie placeholder w `AboutAuthor.tsx`, do podmiany na plik w `public/`.

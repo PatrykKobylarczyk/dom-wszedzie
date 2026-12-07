@@ -26,7 +26,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Vercel: plan **Pro** (Hobby nie pozwala na sprzedaż)
 - [ ] Vercel: komplet zmiennych w **Production** (nowe sekrety, SITE_URL = docelowa domena)
 - [ ] Domena podpięta w Vercelu; zaktualizować `siteUrl` w `lib/seller.ts`
-- [ ] Ostateczne ceny w `lib/config.ts`
+- [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [ ] Format e-booka w FAQ (`components/FAQ.tsx`)
 - [ ] Księgowa: VAT, faktury/paragony
 - [ ] Danuta akceptuje regulamin i politykę prywatności

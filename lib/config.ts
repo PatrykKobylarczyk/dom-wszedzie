@@ -14,9 +14,9 @@ export const PREMIERE_AT = new Date(
 
 // Ceny w złotych: w przedsprzedaży i po premierze.
 export const PRICES = {
-  ebook: { presale: 77, regular: 99 },
-  audiobook: { presale: 77, regular: 99 },
-  bundle: { presale: 99, regular: 129 },
+  ebook: { presale: 89, regular: 99 },
+  audiobook: { presale: 89, regular: 99 },
+  bundle: { presale: 139, regular: 159 },
 } as const;
 
 export type ProductKey = keyof typeof PRICES;

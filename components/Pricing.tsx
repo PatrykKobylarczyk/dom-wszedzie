@@ -36,6 +36,12 @@ const tiers: {
   },
 ];
 
+// Ile taniej pakiet niż e-book i audiobook kupione osobno.
+function bundleSaving(preorder: boolean) {
+  const k = preorder ? "presale" : "regular";
+  return PRICES.ebook[k] + PRICES.audiobook[k] - PRICES.bundle[k];
+}
+
 export default function Pricing({ preorderMode }: Props) {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [acceptDigital, setAcceptDigital] = useState(false);
@@ -91,7 +97,7 @@ export default function Pricing({ preorderMode }: Props) {
               >
                 {tier.featured && (
                   <div className="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-[11px] uppercase tracking-wider text-white">
-                    Polecane
+                    Najkorzystniejszy wybór
                   </div>
                 )}
                 <div className="font-serif text-xl italic text-ink">{tier.name}</div>
@@ -106,6 +112,11 @@ export default function Pricing({ preorderMode }: Props) {
                   {preorderMode && (
                     <div className="mt-0.5 text-xs text-muted/70 line-through">
                       Cena po premierze: {price.regular} zł
+                    </div>
+                  )}
+                  {tier.key === "bundle" && (
+                    <div className="mt-2 text-sm font-medium text-accent-deep">
+                      Oszczędzasz {bundleSaving(preorderMode)} zł względem zakupu osobno
                     </div>
                   )}
                 </div>
