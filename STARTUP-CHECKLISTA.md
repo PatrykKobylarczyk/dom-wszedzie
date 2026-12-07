@@ -28,6 +28,7 @@ Stan: testy na kontach Patryka, potem przepięcie na konta Danuty / TRANQUILO GR
 - [ ] Księgowa: VAT, faktury/paragony
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [ ] Prawdziwa płatność BLIK-iem za kilka zł + zwrot
+- [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` i testowy `FILE_EBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
 - [ ] Scalić `poprawki-v2` do `main`
 
 ## Na premierę (17.12)

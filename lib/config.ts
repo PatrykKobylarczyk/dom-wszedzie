@@ -6,7 +6,11 @@ export const PREMIERE_SHORT = "17.12.2026";
 // Moment premiery (czas polski). Od tej chwili strona sama przełącza się
 // z „Przedsprzedaży” na „Kup teraz”, pokazuje ceny po premierze,
 // a zamówienia z przedsprzedaży dostają maile z plikami.
-export const PREMIERE_AT = new Date("2026-12-17T00:00:00+01:00");
+// NEXT_PUBLIC_PREMIERE_AT tylko do testów na podglądzie (np. "2026-12-01T00:00:00+01:00"),
+// żeby sprawdzić tryb po premierze. NIGDY nie ustawiać w Production.
+export const PREMIERE_AT = new Date(
+  process.env.NEXT_PUBLIC_PREMIERE_AT || "2026-12-17T00:00:00+01:00",
+);
 
 // Ceny w złotych: w przedsprzedaży i po premierze.
 export const PRICES = {
