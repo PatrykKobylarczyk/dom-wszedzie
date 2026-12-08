@@ -46,5 +46,24 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Kontakt `sklep@domwszedzie.pl` w `lib/seller.ts` (regulamin, polityka prywatności, stopki strony i maili)
 - [ ] `MAIL_REPLY_TO=sklep@domwszedzie.pl` w Vercelu (Production)
 
+## Faktury — Fakturownia (wymaganie Danuty, 8.12)
+Ustalenia:
+- Sprzedawca zwolniony z VAT → pozycje **ZW** (nie 5%). Ceny na stronie = ceny końcowe.
+- Faktury wystawia **tylko Fakturownia**; Stripe nie wystawia faktur (w Checkout faktury Stripe wyłączone;
+  w Stripe wyłączyć też automatyczne potwierdzenia/paragony: Settings → Customer emails).
+- Klient po płatności dostaje automatycznie: potwierdzenie + fakturę (+ link do pobrania; w przedsprzedaży link w dniu premiery).
+- Możliwość faktury na firmę z NIP-em.
+- Zgody (dostarczenie treści cyfrowej przed 14 dniami + utrata prawa odstąpienia) — już są.
+- Przed startem próbny zakup całej ścieżki, z fakturą.
+
+Do zrobienia:
+- [ ] Integracja Fakturownia API (kod): faktura po opłaceniu, link do faktury w mailu, bez duplikatów
+- [ ] Checkout: dane do faktury (imię i nazwisko / firma, adres, opcjonalnie NIP)
+- [ ] Od Danuty: subdomena konta Fakturowni (xxx.fakturownia.pl) i token API (Ustawienia → API) → Vercel
+- [ ] Od księgowej: podstawa zwolnienia z VAT do faktury (np. art. 113 ust. 1/9 ustawy o VAT),
+      czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
+      (Fakturownia ma integrację z KSeF — do włączenia w jej ustawieniach)
+- [ ] Stripe: wyłączyć e-maile z potwierdzeniem płatności/paragonem
+
 ## Na premierę (17.12)
 - [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
