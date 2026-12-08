@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "W jakim formacie będzie e-book?",
-    a: "[PDF / EPUB — do uzupełnienia]",
+    a: "W formacie PDF. Otworzysz go na komputerze, tablecie, telefonie i większości czytników e-booków.",
   },
   {
     q: "Jak otrzymam e-book lub audiobook?",

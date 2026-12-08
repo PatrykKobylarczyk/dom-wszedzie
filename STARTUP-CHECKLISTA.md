@@ -27,7 +27,9 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Vercel: komplet zmiennych w **Production** (nowe sekrety, SITE_URL = docelowa domena)
 - [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
-- [ ] Format e-booka w FAQ (`components/FAQ.tsx`)
+- [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
+- [x] Audiobook wychodzi razem z e-bookiem 17.12
+- [ ] Format audiobooka: jeden plik (np. MP3/M4B) czy wiele rozdziałów? Przy wielu plikach — spakować w jeden ZIP (sklep wysyła jeden link na plik)
 - [ ] Księgowa: VAT, faktury/paragony
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [ ] Prawdziwa płatność BLIK-iem za kilka zł + zwrot

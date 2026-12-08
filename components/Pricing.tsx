@@ -17,7 +17,7 @@ const tiers: {
   {
     key: "ebook",
     name: "E-book",
-    description: "„Dom Wszędzie” w wersji elektronicznej.",
+    description: "„Dom Wszędzie” w wersji elektronicznej (PDF).",
     cta: "Kupuję e-book",
   },
   {
