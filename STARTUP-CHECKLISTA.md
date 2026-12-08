@@ -34,5 +34,16 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` oraz testowe `FILE_EBOOK_URL` i `FILE_AUDIOBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
 - [ ] Scalić `poprawki-v2` do `main`
 
+## Poczta sklep@domwszedzie.pl (home.pl)
+- [x] Domena przypisana do serwera home.pl (poczta: Twój serwer, WWW: brak obsługi — strona zostaje na Vercelu)
+- [ ] Skrzynka `sklep@domwszedzie.pl` założona (2 GB), hasło zapisane i przekazane Danucie
+- [ ] Test: mail z zewnątrz dochodzi na `sklep@domwszedzie.pl`
+- [ ] **Ustalić z Danutą, jak ma czytać tę pocztę:** podpiąć do jej Gmaila
+      (POP3 + „Wyślij jako”), program pocztowy, czy tylko poczta przez przeglądarkę w home.pl
+- [ ] DKIM w home.pl — przy przypisaniu domeny był błąd; ponowić (Akcje przy domenie) albo zgłosić do home.pl
+- [ ] Po działającej skrzynce: `MAIL_REPLY_TO=sklep@domwszedzie.pl` w Vercelu (Production)
+      i zamiana kontaktu `nieruchomoscidanuty@gmail.com` → `sklep@domwszedzie.pl` w `lib/seller.ts`
+      (regulamin, polityka prywatności, stopki strony i maili)
+
 ## Na premierę (17.12)
 - [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
