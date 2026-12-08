@@ -7,6 +7,6 @@ export const SELLER = {
   krs: "0001219738",
   regon: "543814038",
   capital: "5 000 zł",
-  email: "nieruchomoscidanuty@gmail.com",
+  email: "sklep@domwszedzie.pl",
   siteUrl: "https://domwszedzie.pl/",
 };
