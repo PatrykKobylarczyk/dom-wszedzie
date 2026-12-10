@@ -48,7 +48,7 @@ Faktury wystawia wyłącznie Fakturownia — Stripe nie (w Stripe wyłączyć te
    dodać webhook `https://<domena>/api/stripe/webhook` ze zdarzeniami `checkout.session.completed`
    i `checkout.session.async_payment_succeeded`.
 2. **Resend**: konto, zweryfikowana domena nadawcy (rekordy DNS), klucz API.
-3. **Fakturownia**: `FAKTUROWNIA_DOMAIN`, `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON` (opis w `.env.example`).
+3. **Fakturownia**: `FAKTUROWNIA_API_TOKEN` i `FAKTUROWNIA_EXEMPT_REASON` (opis w `.env.example`).
 4. **Pliki**: wgrać e-book i audiobook (np. Vercel Blob) i wpisać adresy w `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL`.
 5. **Vercel → Settings → Environment Variables**: wszystkie zmienne z `.env.example`.
 

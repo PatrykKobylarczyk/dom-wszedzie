@@ -4,11 +4,13 @@ import "server-only";
 // Stripe nie wystawia faktur (w Checkout nie włączamy invoice_creation).
 //
 // Zmienne w Vercelu:
-//   FAKTUROWNIA_DOMAIN         – subdomena konta, np. „tranquilo” (z adresu tranquilo.fakturownia.pl)
 //   FAKTUROWNIA_API_TOKEN      – Ustawienia → Ustawienia konta → Integracja → Kod autoryzacyjny API
+//                                (postać „kod/nazwa-konta” — nazwa konta to subdomena)
+//   FAKTUROWNIA_DOMAIN         – opcjonalnie: subdomena konta, np. „tranquilo” (z adresu tranquilo.fakturownia.pl);
+//                                potrzebna tylko, gdy token nie zawiera „/nazwa-konta”
 //   FAKTUROWNIA_EXEMPT_REASON  – podstawa zwolnienia z VAT drukowana na fakturze (podaje księgowa)
 //   FAKTUROWNIA_DEPARTMENT_ID  – opcjonalnie: dział (dane sprzedawcy), jeśli w Fakturowni jest kilka
-// Dopóki trzy pierwsze nie są ustawione, sklep działa bez faktur; brakujące faktury
+// Dopóki token i podstawa zwolnienia nie są ustawione, sklep działa bez faktur; brakujące faktury
 // wystawi później codzienne zadanie (/api/cron/deliver).
 
 export type InvoiceInput = {
@@ -33,8 +35,10 @@ export type InvoiceInput = {
 export type Invoice = { id: string; number: string; url: string };
 
 function config() {
-  const domain = process.env.FAKTUROWNIA_DOMAIN;
-  const token = process.env.FAKTUROWNIA_API_TOKEN;
+  const token = process.env.FAKTUROWNIA_API_TOKEN?.trim();
+  // Subdomena z FAKTUROWNIA_DOMAIN albo z tokena („kod/nazwa-konta”).
+  const fromToken = token?.includes("/") ? token.split("/").pop() : undefined;
+  const domain = process.env.FAKTUROWNIA_DOMAIN?.trim() || fromToken;
   const exemptReason = process.env.FAKTUROWNIA_EXEMPT_REASON;
   return { domain, token, exemptReason, departmentId: process.env.FAKTUROWNIA_DEPARTMENT_ID };
 }
@@ -44,7 +48,7 @@ export function invoicingEnabled(): boolean {
   const set = [c.domain, c.token, c.exemptReason].filter(Boolean).length;
   if (set > 0 && set < 3) {
     console.error(
-      "Fakturownia: ustaw wszystkie trzy zmienne FAKTUROWNIA_DOMAIN, FAKTUROWNIA_API_TOKEN, FAKTUROWNIA_EXEMPT_REASON — faktury są wyłączone",
+      "Fakturownia: brakuje FAKTUROWNIA_API_TOKEN, FAKTUROWNIA_EXEMPT_REASON albo subdomeny konta (FAKTUROWNIA_DOMAIN) — faktury są wyłączone",
     );
   }
   return set === 3;

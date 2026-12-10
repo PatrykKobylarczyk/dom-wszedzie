@@ -61,7 +61,7 @@ Do zrobienia:
       (przetestowane na atrapach 10.12; brakujące faktury wystawia codzienny cron i wysyła z Fakturowni)
 - [x] Checkout: dane do faktury (imię i nazwisko + adres w Stripe, opcjonalnie firma + NIP na stronie)
 - [x] Regulamin (faktura e-mailem, zwolnienie z VAT) i polityka prywatności (Fakturownia, home.pl)
-- [ ] Vercel (Production): `FAKTUROWNIA_DOMAIN`, `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON`
+- [ ] Vercel (Production): `FAKTUROWNIA_API_TOKEN` (subdomena z tokena) i `FAKTUROWNIA_EXEMPT_REASON`; `FAKTUROWNIA_DOMAIN` tylko gdy token bez „/nazwa-konta”
 - [ ] Fakturownia: sprawdzić dane sprzedawcy (TRANQUILO GROUP) i numerację faktur w ustawieniach konta
 - [ ] Próbna faktura na prawdziwej Fakturowni (próbny zakup) — potem anulować/usunąć w Fakturowni
 - [ ] Od Danuty: subdomena konta Fakturowni (xxx.fakturownia.pl) i token API (Ustawienia → API) → Vercel
