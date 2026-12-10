@@ -21,11 +21,13 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Resend: dodać Danutę do zespołu (Settings → Team)
 - [ ] Resend: plan darmowy ≈100 maili/dzień — przy >100 zamówieniach w przedsprzedaży
       wykupić płatny plan na miesiąc premiery
-- [ ] Stripe: weryfikacja konta zakończona; BLIK i Przelewy24 włączone na koncie produkcyjnym
-- [ ] Webhook produkcyjny: adres BEZ podwójnego ukośnika i bez `/` na końcu, na stałą domenę (nie adres pojedynczego wdrożenia)
-- [ ] Stripe produkcyjny: klucz `sk_live_…`, nowy webhook na docelową domenę, nowy `whsec_…`
-- [ ] Vercel: plan **Pro** (Hobby nie pozwala na sprzedaż)
-- [ ] Vercel: komplet zmiennych w **Production** (nowe sekrety, SITE_URL = docelowa domena)
+- [x] Stripe: weryfikacja konta zakończona (10.12: Payments, Payouts, BLIK aktywne)
+- [ ] Stripe: Przelewy24 włączone (Settings → Payment methods)
+- [x] Stripe produkcyjny (10.12): klucz ograniczony `rk_live_…` („Full access — except sensitive operations”) jako `STRIPE_SECRET_KEY`,
+      webhook `https://domwszedzie.pl/api/stripe/webhook` (2 zdarzenia checkout.session, Snapshot), `STRIPE_WEBHOOK_SECRET` — tylko Production
+- [x] Vercel: plan **Pro**
+- [x] Vercel Production: nowe `DOWNLOAD_SECRET`, `CRON_SECRET`, `SITE_URL=https://domwszedzie.pl`, Resend, Stripe
+- [ ] Vercel Production: Fakturownia (token, podstawa zwolnienia, domena) i pliki na premierę
 - [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
@@ -69,7 +71,7 @@ Do zrobienia:
 - [ ] Od księgowej: podstawa zwolnienia z VAT do faktury (np. art. 113 ust. 1/9 ustawy o VAT),
       czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
       (Fakturownia ma integrację z KSeF — do włączenia w jej ustawieniach)
-- [ ] Stripe: wyłączyć e-maile z potwierdzeniem płatności/paragonem
+- [x] Stripe: e-maile z potwierdzeniem płatności/paragonem i zwrotem — wyłączone (sprawdzone 10.12)
 
 ## Na premierę (17.12)
 - [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
