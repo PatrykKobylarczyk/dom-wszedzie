@@ -15,9 +15,10 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Test zakupu kartą 4242 4242 4242 4242 → mail z potwierdzeniem
 
 ## Przed startem (przepięcie na konta Danuty)
-- [ ] **Resend: założyć konto Danuty** (Patryk w zespole), dodać i zweryfikować jej domenę w DNS,
-      nowy `RESEND_API_KEY` i `MAIL_FROM` (np. `Dom Wszędzie <sklep@domena>`);
-      konto testowe Patryka odpiąć
+- [x] **Resend produkcyjny** (10.12): konto na `sklep@domwszedzie.pl`, domena `domwszedzie.pl`
+      zweryfikowana (region Irlandia; DKIM, `send`/`rsend`, DMARC w home.pl; odbiór wyłączony),
+      w Production: `RESEND_API_KEY`, `MAIL_FROM=Dom Wszędzie <sklep@domwszedzie.pl>`, `MAIL_REPLY_TO`
+- [ ] Resend: dodać Danutę do zespołu (Settings → Team)
 - [ ] Resend: plan darmowy ≈100 maili/dzień — przy >100 zamówieniach w przedsprzedaży
       wykupić płatny plan na miesiąc premiery
 - [ ] Stripe: weryfikacja konta zakończona; BLIK i Przelewy24 włączone na koncie produkcyjnym
@@ -44,7 +45,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
       (POP3 + „Wyślij jako”), program pocztowy, czy tylko poczta przez przeglądarkę w home.pl
 - [x] DKIM w home.pl — przy przypisaniu domeny był błąd; ponowić (Akcje przy domenie) albo zgłosić do home.pl
 - [x] Kontakt `sklep@domwszedzie.pl` w `lib/seller.ts` (regulamin, polityka prywatności, stopki strony i maili)
-- [ ] `MAIL_REPLY_TO=sklep@domwszedzie.pl` w Vercelu (Production)
+- [x] `MAIL_REPLY_TO=sklep@domwszedzie.pl` w Vercelu (Production)
 
 ## Faktury — Fakturownia (wymaganie Danuty, 8.12)
 Ustalenia:
