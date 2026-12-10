@@ -97,6 +97,12 @@ export default function Regulamin() {
             płatności, z uwzględnieniem daty premiery w przedsprzedaży.
           </li>
           <li>
+            Do każdego zamówienia Sprzedawca wystawia fakturę i przesyła ją Klientowi w formie
+            elektronicznej na adres e-mail podany przy zamówieniu. Na życzenie Klienta faktura jest
+            wystawiana na firmę – w tym celu przed przejściem do płatności należy podać nazwę firmy i
+            NIP. Sprzedawca korzysta ze zwolnienia z podatku VAT.
+          </li>
+          <li>
             Newsletter lub zgody marketingowe nie są warunkiem zakupu i wymagają odrębnej podstawy
             prawnej.
           </li>

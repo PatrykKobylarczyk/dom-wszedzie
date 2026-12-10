@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PREMIERE_LONG, isPreorder } from "@/lib/config";
 import { env } from "@/lib/server/env";
+import { invoicingEnabled } from "@/lib/server/fakturownia";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function ThankYou() {
   const preorder = isPreorder();
   const filesReady = Boolean(env.fileUrl("ebook"));
+  const withInvoice = invoicingEnabled() ? " wraz z fakturą" : "";
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream px-6 py-20">
       <div className="flex max-w-xl flex-col items-center gap-6 text-center">
@@ -21,18 +23,18 @@ export default function ThankYou() {
         </h1>
         {preorder ? (
           <p className="text-lg leading-relaxed text-ink-soft">
-            Na Twój adres e-mail wysłałam potwierdzenie zamówienia. W dniu premiery,{" "}
+            Na Twój adres e-mail wysłałam potwierdzenie zamówienia{withInvoice}. W dniu premiery,{" "}
             <strong className="font-medium text-ink">{PREMIERE_LONG}</strong>, dostaniesz
             osobnego maila z linkiem do pobrania.
           </p>
         ) : !filesReady ? (
           <p className="text-lg leading-relaxed text-ink-soft">
-            Na Twój adres e-mail wysłałam potwierdzenie zamówienia. Link do pobrania dostaniesz
+            Na Twój adres e-mail wysłałam potwierdzenie zamówienia{withInvoice}. Link do pobrania dostaniesz
             osobnym mailem najpóźniej w ciągu doby.
           </p>
         ) : (
           <p className="text-lg leading-relaxed text-ink-soft">
-            Link do pobrania jest już w drodze na Twój adres e-mail. Powinien dotrzeć w ciągu
+            Link do pobrania{withInvoice} jest już w drodze na Twój adres e-mail. Powinien dotrzeć w ciągu
             kilku minut.
           </p>
         )}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PRICES, PRODUCTS, PREMIERE_LONG, isPreorder, isProductKey } from "@/lib/config";
+import { isValidNip, normalizeNip } from "@/lib/nip";
 import { env } from "@/lib/server/env";
 import { ORDER_SOURCE, stripe } from "@/lib/server/stripe";
 
@@ -15,6 +16,20 @@ export async function POST(req: Request) {
   }
   if (body?.acceptTerms !== true || body?.acceptDigital !== true) {
     return NextResponse.json({ error: "Wymagane zgody nie zostały zaznaczone" }, { status: 400 });
+  }
+
+  // Faktura na firmę (opcjonalnie). Imię, nazwisko i adres klient podaje w Stripe Checkout.
+  let invoiceCompany = "";
+  let invoiceNip = "";
+  if (body?.invoice) {
+    invoiceCompany = String(body.invoice.company ?? "").trim().slice(0, 300);
+    invoiceNip = normalizeNip(String(body.invoice.nip ?? ""));
+    if (!invoiceCompany) {
+      return NextResponse.json({ error: "Podaj nazwę firmy do faktury" }, { status: 400 });
+    }
+    if (!isValidNip(invoiceNip)) {
+      return NextResponse.json({ error: "Nieprawidłowy NIP" }, { status: 400 });
+    }
   }
 
   const preorder = isPreorder();
@@ -43,12 +58,16 @@ export async function POST(req: Request) {
         },
       ],
       // Metody płatności (BLIK, Przelewy24, karty) włącza się w panelu Stripe.
+      // Imię i nazwisko oraz adres — potrzebne na fakturze (Fakturownia).
+      billing_address_collection: "required",
+      // Faktur nie wystawia Stripe (brak invoice_creation) — tylko Fakturownia.
       metadata: {
         source: ORDER_SOURCE,
         product,
         preorder: String(preorder),
         terms_accepted_at: consentAt,
         digital_consent_at: consentAt,
+        ...(invoiceCompany ? { invoice_company: invoiceCompany, invoice_nip: invoiceNip } : {}),
       },
       payment_intent_data: {
         metadata: { source: ORDER_SOURCE, product },

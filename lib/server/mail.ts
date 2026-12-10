@@ -62,6 +62,12 @@ treści cyfrowej przed upływem 14 dni od zawarcia umowy, przyjmując do wiadomo
 dostarczeniu tracisz prawo do odstąpienia od umowy.</p>`;
 }
 
+// Przycisk do faktury z Fakturowni (jeśli faktura już jest).
+function invoiceBlock(invoiceUrl: string | undefined) {
+  if (!invoiceUrl) return "";
+  return `<p>Faktura do zamówienia: <a href="${esc(invoiceUrl)}" style="color:#8F3E54">zobacz i pobierz fakturę</a>.</p>`;
+}
+
 export async function sendPreorderConfirmation(opts: {
   to: string;
   orderId: string;
@@ -69,6 +75,7 @@ export async function sendPreorderConfirmation(opts: {
   amountPln: number;
   consentAt?: string;
   afterPremiere?: boolean;
+  invoiceUrl?: string;
 }) {
   const name = PRODUCTS[opts.product].name;
   const html = layout(`
@@ -81,12 +88,18 @@ ${
 osobnego maila z linkiem do pobrania. Nie musisz nic więcej robić.</p>`
   }
 <p>Jeśli nie zobaczysz go w skrzynce, zajrzyj do folderu „Oferty” albo „Spam”.</p>
+${invoiceBlock(opts.invoiceUrl)}
 <p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(opts.orderId.slice(-12))}</p>
 ${consentBlock(opts.consentAt)}`);
   await send(opts.to, "Potwierdzenie zamówienia — „Dom Wszędzie”", html, `confirm-${opts.orderId}`);
 }
 
-function downloadEmail(orderId: string, product: ProductKey, consentAt?: string) {
+function downloadEmail(
+  orderId: string,
+  product: ProductKey,
+  consentAt?: string,
+  invoiceUrl?: string,
+) {
   const links = PRODUCTS[product].files
     .map((f: FileKey) => {
       const url = `${env.siteUrl()}/api/download?t=${createDownloadToken(orderId, f)}`;
@@ -100,6 +113,7 @@ function downloadEmail(orderId: string, product: ProductKey, consentAt?: string)
 <p>Poniżej link do pobrania. Link działa przez rok, więc możesz wrócić do tego maila później.</p>
 ${links}
 <p>Miłej lektury — i niech to będzie początek miejsca, w którym naprawdę czujesz się u siebie.</p>
+${invoiceBlock(invoiceUrl)}
 <p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(orderId.slice(-12))}</p>
 ${consentBlock(consentAt)}`),
   };
@@ -110,14 +124,21 @@ export async function sendDownloadLinks(opts: {
   orderId: string;
   product: ProductKey;
   consentAt?: string;
+  invoiceUrl?: string;
 }) {
-  const { subject, html } = downloadEmail(opts.orderId, opts.product, opts.consentAt);
+  const { subject, html } = downloadEmail(opts.orderId, opts.product, opts.consentAt, opts.invoiceUrl);
   await send(opts.to, subject, html, `deliver-${opts.orderId}`);
 }
 
 // Do 100 maili w jednym wywołaniu Resend (wysyłka w dniu premiery).
 export async function sendDownloadLinksBatch(
-  orders: { to: string; orderId: string; product: ProductKey; consentAt?: string }[],
+  orders: {
+    to: string;
+    orderId: string;
+    product: ProductKey;
+    consentAt?: string;
+    invoiceUrl?: string;
+  }[],
 ) {
   if (orders.length === 0) return;
   if (orders.length > 100) throw new Error("Resend batch: maksymalnie 100 maili naraz");
@@ -133,7 +154,7 @@ export async function sendDownloadLinksBatch(
         from: env.mailFrom(),
         to: [o.to],
         reply_to: env.mailReplyTo(),
-        ...downloadEmail(o.orderId, o.product, o.consentAt),
+        ...downloadEmail(o.orderId, o.product, o.consentAt, o.invoiceUrl),
       })),
     ),
   });

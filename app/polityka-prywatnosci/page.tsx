@@ -131,6 +131,10 @@ export default function PolitykaPrywatnosci() {
             (Resend, Inc.).
           </li>
           <li>
+            Faktury do zamówień wystawiane są w systemie Fakturownia i przesyłane klientowi
+            e-mailem.
+          </li>
+          <li>
             Administrator nie przechowuje pełnych danych kart płatniczych klientów, jeżeli dane te są
             przetwarzane bezpośrednio przez operatora płatności.
           </li>
@@ -151,7 +155,13 @@ export default function PolitykaPrywatnosci() {
               <li>
                 dostawca usługi wysyłki wiadomości e-mail z zamówieniami i plikami: Resend, Inc. (USA),
               </li>
-              <li>dostawca usług poczty elektronicznej Administratora: Google Ireland Limited,</li>
+              <li>
+                dostawca systemu do wystawiania i przechowywania faktur: Fakturownia (fakturownia.pl),
+              </li>
+              <li>
+                dostawcy usług poczty elektronicznej Administratora: home.pl S.A. oraz Google Ireland
+                Limited,
+              </li>
               <li>biuro rachunkowe obsługujące Administratora,</li>
               <li>
                 uprawnione organy publiczne, jeżeli obowiązek udostępnienia danych wynika z przepisów

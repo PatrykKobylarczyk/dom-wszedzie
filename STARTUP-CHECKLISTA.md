@@ -57,8 +57,13 @@ Ustalenia:
 - Przed startem próbny zakup całej ścieżki, z fakturą.
 
 Do zrobienia:
-- [ ] Integracja Fakturownia API (kod): faktura po opłaceniu, link do faktury w mailu, bez duplikatów
-- [ ] Checkout: dane do faktury (imię i nazwisko / firma, adres, opcjonalnie NIP)
+- [x] Integracja Fakturownia API (kod): faktura po opłaceniu, link do faktury w mailu, bez duplikatów
+      (przetestowane na atrapach 10.12; brakujące faktury wystawia codzienny cron i wysyła z Fakturowni)
+- [x] Checkout: dane do faktury (imię i nazwisko + adres w Stripe, opcjonalnie firma + NIP na stronie)
+- [x] Regulamin (faktura e-mailem, zwolnienie z VAT) i polityka prywatności (Fakturownia, home.pl)
+- [ ] Vercel (Production): `FAKTUROWNIA_DOMAIN`, `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON`
+- [ ] Fakturownia: sprawdzić dane sprzedawcy (TRANQUILO GROUP) i numerację faktur w ustawieniach konta
+- [ ] Próbna faktura na prawdziwej Fakturowni (próbny zakup) — potem anulować/usunąć w Fakturowni
 - [ ] Od Danuty: subdomena konta Fakturowni (xxx.fakturownia.pl) i token API (Ustawienia → API) → Vercel
 - [ ] Od księgowej: podstawa zwolnienia z VAT do faktury (np. art. 113 ust. 1/9 ustawy o VAT),
       czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF

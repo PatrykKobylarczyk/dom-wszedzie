@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PREMIERE_LONG, PRICES, type ProductKey } from "@/lib/config";
+import { isValidNip } from "@/lib/nip";
 
 type Props = {
   preorderMode: boolean;
@@ -45,13 +46,25 @@ function bundleSaving(preorder: boolean) {
 export default function Pricing({ preorderMode }: Props) {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [acceptDigital, setAcceptDigital] = useState(false);
+  const [companyInvoice, setCompanyInvoice] = useState(false);
+  const [company, setCompany] = useState("");
+  const [nip, setNip] = useState("");
   const [loading, setLoading] = useState<ProductKey | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function buy(product: ProductKey) {
     setError(null);
     if (!acceptTerms || !acceptDigital) {
-      setError("Zaznacz obie zgody poniżej, żeby przejść do płatności.");
+      setError("Zaznacz obie zgody, żeby przejść do płatności.");
+      document.getElementById("zgody")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (companyInvoice && (!company.trim() || !isValidNip(nip))) {
+      setError(
+        !company.trim()
+          ? "Podaj nazwę firmy do faktury."
+          : "Sprawdź NIP — powinien mieć 10 cyfr.",
+      );
       document.getElementById("zgody")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -60,7 +73,12 @@ export default function Pricing({ preorderMode }: Props) {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product, acceptTerms, acceptDigital }),
+        body: JSON.stringify({
+          product,
+          acceptTerms,
+          acceptDigital,
+          invoice: companyInvoice ? { company, nip } : undefined,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || "Błąd płatności");
@@ -168,6 +186,40 @@ export default function Pricing({ preorderMode }: Props) {
               wiadomości, że po jej dostarczeniu tracę prawo do odstąpienia od umowy.
             </span>
           </label>
+          <label className="mt-2 flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={companyInvoice}
+              onChange={(e) => setCompanyInvoice(e.target.checked)}
+              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+            />
+            <span>Chcę fakturę na firmę (z NIP-em).</span>
+          </label>
+          {companyInvoice && (
+            <div className="grid gap-3 pl-7 sm:grid-cols-[2fr_1fr]">
+              <input
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Nazwa firmy"
+                autoComplete="organization"
+                aria-label="Nazwa firmy"
+                className="rounded border border-line bg-white px-3 py-2 text-ink placeholder:text-muted/70"
+              />
+              <input
+                type="text"
+                inputMode="numeric"
+                value={nip}
+                onChange={(e) => setNip(e.target.value)}
+                placeholder="NIP"
+                aria-label="NIP"
+                className="rounded border border-line bg-white px-3 py-2 text-ink placeholder:text-muted/70"
+              />
+              <p className="text-xs text-muted sm:col-span-2">
+                Adres firmy podasz na stronie płatności jako adres rozliczeniowy.
+              </p>
+            </div>
+          )}
           {error && (
             <p role="alert" className="font-medium text-accent-deep">
               {error}
@@ -179,6 +231,8 @@ export default function Pricing({ preorderMode }: Props) {
           {preorderMode
             ? `Kupujesz teraz — swoją wersję otrzymasz e-mailem w dniu premiery, ${PREMIERE_LONG}.`
             : "Po opłaceniu zamówienia otrzymasz swoją wersję na adres e-mail."}
+          <br />
+          Fakturę wyślemy e-mailem po płatności.
           <br />
           Płatność BLIK, Przelewy24 lub kartą.
         </p>
