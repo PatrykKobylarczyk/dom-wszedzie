@@ -38,7 +38,10 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Księgowa: VAT — sprzedaż zwolniona (ZW), faktury z Fakturowni
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [x] Scalić `poprawki-v2` do `main` (12.12, commit 731c62b) — sklep działa na domwszedzie.pl
-- [ ] **Test na produkcji (z Danutą), jeden zakup pakietu BLIK-iem (139 zł):**
+- [x] Fakturownia: plan opłacony (API wymaga opłaconego planu)
+- [x] Test na produkcji 12.12 (e-book, karta, 89 zł): potwierdzenie + faktura doszły po poprawkach
+      (webhook w formacie Thin, oid ≤ 40 znaków); powiadomienie na sklep@ działa
+- [ ] Dalsza część testu na produkcji:
       1) przedsprzedaż: mail z potwierdzeniem + faktura (incognito: TRANQUILO, zw, podstawa, opłacona);
       2) udawana premiera: przy `NEXT_PUBLIC_PREMIERE_AT` (2026-12-01…) zaznaczyć Production → Redeploy →
          `curl` z CRON_SECRET na /api/cron/deliver (albo 8:05 następnego dnia) → mail z linkami, oba pliki się pobierają;
