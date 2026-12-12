@@ -22,18 +22,19 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Resend: plan darmowy ≈100 maili/dzień — przy >100 zamówieniach w przedsprzedaży
       wykupić płatny plan na miesiąc premiery
 - [x] Stripe: weryfikacja konta zakończona (10.12: Payments, Payouts, BLIK aktywne)
-- [ ] Stripe: Przelewy24 włączone (Settings → Payment methods)
+- [x] Stripe: Przelewy24 włączone (karty, BLIK, P24 aktywne)
 - [x] Stripe produkcyjny (10.12): klucz ograniczony `rk_live_…` („Full access — except sensitive operations”) jako `STRIPE_SECRET_KEY`,
       webhook `https://domwszedzie.pl/api/stripe/webhook` (2 zdarzenia checkout.session, Snapshot), `STRIPE_WEBHOOK_SECRET` — tylko Production
 - [x] Vercel: plan **Pro**
 - [x] Vercel Production: nowe `DOWNLOAD_SECRET`, `CRON_SECRET`, `SITE_URL=https://domwszedzie.pl`, Resend, Stripe
-- [ ] Vercel Production: Fakturownia (token, podstawa zwolnienia, domena) i pliki na premierę
+- [x] Vercel Production + Preview: Fakturownia (token, podstawa zwolnienia, `FAKTUROWNIA_DOMAIN=danuta-stefankiewicz`)
 - [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
 - [x] Audiobook wychodzi razem z e-bookiem 17.12
-- [ ] Format audiobooka: jeden plik (np. MP3/M4B) czy wiele rozdziałów? Przy wielu plikach — spakować w jeden ZIP (sklep wysyła jeden link na plik)
-- [ ] Księgowa: VAT, faktury/paragony
+- [ ] Format audiobooka — rekomendacja: ZIP z MP3 podzielonymi na rozdziały (`01 - Wstęp.mp3`…); potwierdzić z Danutą, czy nagranie jest podzielone
+- [ ] (opcjonalnie) FAQ + mail: „Jak wygodnie słuchać audiobooka” (Apple Books, Smart AudioBook Player, VLC)
+- [x] Księgowa: VAT — sprzedaż zwolniona (ZW), faktury z Fakturowni
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [ ] Prawdziwa płatność BLIK-iem za kilka zł + zwrot
 - [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` oraz testowe `FILE_EBOOK_URL` i `FILE_AUDIOBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
@@ -64,14 +65,20 @@ Do zrobienia:
       (przetestowane na atrapach 10.12; brakujące faktury wystawia codzienny cron i wysyła z Fakturowni)
 - [x] Checkout: dane do faktury (imię i nazwisko + adres w Stripe, opcjonalnie firma + NIP na stronie)
 - [x] Regulamin (faktura e-mailem, zwolnienie z VAT) i polityka prywatności (Fakturownia, home.pl)
-- [ ] Vercel (Production): `FAKTUROWNIA_API_TOKEN` (subdomena z tokena) i `FAKTUROWNIA_EXEMPT_REASON`; `FAKTUROWNIA_DOMAIN` tylko gdy token bez „/nazwa-konta”
-- [ ] Fakturownia: sprawdzić dane sprzedawcy (TRANQUILO GROUP) i numerację faktur w ustawieniach konta
-- [ ] Próbna faktura na prawdziwej Fakturowni (próbny zakup) — potem anulować/usunąć w Fakturowni
-- [ ] Od Danuty: subdomena konta Fakturowni (xxx.fakturownia.pl) i token API (Ustawienia → API) → Vercel
-- [ ] Od księgowej: podstawa zwolnienia z VAT do faktury (np. art. 113 ust. 1/9 ustawy o VAT),
-      czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
+- [x] Vercel (Production + Preview): `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON`, `FAKTUROWNIA_DOMAIN`
+- [x] Fakturownia: na koncie tylko jedna firma — TRANQUILO GROUP sp. z o.o. (bez `FAKTUROWNIA_DEPARTMENT_ID`)
+- [ ] Danuta: sprawdzić w Fakturowni NIP, adres i konto bankowe spółki oraz numerację faktur
+- [ ] Próbne zakupy na podglądzie (karta 4242): bez firmy i z NIP-em → sprawdzić fakturę (TRANQUILO, zw, podstawa, opłacona)
+      i link w incognito; potem usunąć faktury w Fakturowni i **usunąć 3 zmienne Fakturowni z Preview**
+- [x] Od Danuty: subdomena i token API Fakturowni
+- [x] Od księgowej: podstawa zwolnienia z VAT
+- [ ] Od księgowej (do potwierdzenia): czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
       (Fakturownia ma integrację z KSeF — do włączenia w jej ustawieniach)
 - [x] Stripe: e-maile z potwierdzeniem płatności/paragonem i zwrotem — wyłączone (sprawdzone 10.12)
 
 ## Na premierę (17.12)
 - [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
+
+## Po premierze
+- [ ] Odtwarzacz audiobooka na stronie (rozdziały, zapamiętane miejsce w przeglądarce, prędkość) — link z maila
+      prowadzi przez sklep, więc dostaną go też wcześniejsi klienci
