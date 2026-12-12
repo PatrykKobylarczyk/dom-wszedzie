@@ -19,6 +19,8 @@ const RESEND = process.env.RESEND_API_URL || "https://api.resend.com";
 async function send(to: string, subject: string, html: string, idempotencyKey: string) {
   const res = await fetch(`${RESEND}/emails`, {
     method: "POST",
+    // Bez cache Next.js — każde wywołanie musi naprawdę trafić do API.
+    cache: "no-store",
     headers: {
       Authorization: `Bearer ${env.resendApiKey()}`,
       "Content-Type": "application/json",
@@ -150,6 +152,8 @@ export async function sendDownloadLinksBatch(
   if (orders.length > 100) throw new Error("Resend batch: maksymalnie 100 maili naraz");
   const res = await fetch(`${RESEND}/emails/batch`, {
     method: "POST",
+    // Bez cache Next.js — każde wywołanie musi naprawdę trafić do API.
+    cache: "no-store",
     headers: {
       Authorization: `Bearer ${env.resendApiKey()}`,
       "Content-Type": "application/json",

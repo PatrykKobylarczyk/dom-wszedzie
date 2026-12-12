@@ -109,6 +109,8 @@ export async function createInvoice(input: InvoiceInput): Promise<Invoice> {
 
   const res = await fetch(`${baseUrl()}/invoices.json`, {
     method: "POST",
+    // Bez cache Next.js — każde wywołanie musi naprawdę trafić do API.
+    cache: "no-store",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ api_token: c.token, invoice }),
   });
@@ -128,7 +130,7 @@ export async function createInvoice(input: InvoiceInput): Promise<Invoice> {
 export async function sendInvoiceByEmail(invoiceId: string): Promise<void> {
   const res = await fetch(
     `${baseUrl()}/invoices/${encodeURIComponent(invoiceId)}/send_by_email.json?api_token=${encodeURIComponent(config().token!)}`,
-    { method: "POST", headers: { Accept: "application/json" } },
+    { method: "POST", headers: { Accept: "application/json" }, cache: "no-store" },
   );
   if (!res.ok) throw new Error(`Fakturownia (wysyłka) ${res.status}: ${await res.text()}`);
 }
