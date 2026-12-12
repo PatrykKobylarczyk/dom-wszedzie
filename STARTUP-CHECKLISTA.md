@@ -31,7 +31,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
-- [x] Audiobook wychodzi razem z e-bookiem 17.12
+- [x] Audiobook wychodzi razem z e-bookiem 21.12 (premiera przesunięta z 17.12 na 21.12)
 - [ ] Format audiobooka — rekomendacja: ZIP z MP3 podzielonymi na rozdziały (`01 - Wstęp.mp3`…); potwierdzić z Danutą, czy nagranie jest podzielone
 - [ ] (opcjonalnie) FAQ + mail: „Jak wygodnie słuchać audiobooka” (Apple Books, Smart AudioBook Player, VLC)
 - [x] Księgowa: VAT — sprzedaż zwolniona (ZW), faktury z Fakturowni
@@ -76,7 +76,7 @@ Do zrobienia:
       (Fakturownia ma integrację z KSeF — do włączenia w jej ustawieniach)
 - [x] Stripe: e-maile z potwierdzeniem płatności/paragonem i zwrotem — wyłączone (sprawdzone 10.12)
 
-## Na premierę (17.12)
+## Na premierę (21.12)
 - [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
 
 ## Po premierze
