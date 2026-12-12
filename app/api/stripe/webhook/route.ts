@@ -18,17 +18,32 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Nieprawidłowy podpis" }, { status: 400 });
   }
 
+  // Obsługujemy oba formaty zdarzeń Stripe:
+  //  - „Snapshot” (klasyczny): type "checkout.session.completed", sesja w data.object;
+  //  - „Thin” (v2): type "v1.checkout.session.completed", tylko id sesji w related_object.
+  const ev = event as unknown as {
+    type: string;
+    data?: { object?: { id?: string } };
+    related_object?: { id?: string; type?: string };
+  };
+  const type = ev.type.replace(/^v1\./, "");
+  const sessionId =
+    ev.data?.object?.id ??
+    (ev.related_object?.type === "checkout.session" ? ev.related_object.id : undefined);
+
   if (
-    event.type === "checkout.session.completed" ||
-    event.type === "checkout.session.async_payment_succeeded"
+    sessionId &&
+    (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded")
   ) {
     try {
-      await handlePaidSession(event.data.object.id);
+      await handlePaidSession(sessionId);
     } catch (e) {
-      console.error("Obsługa zamówienia nieudana", event.data.object.id, e);
+      console.error("Obsługa zamówienia nieudana", sessionId, e);
       // 500 = Stripe spróbuje ponownie później.
       return NextResponse.json({ error: "Błąd obsługi" }, { status: 500 });
     }
+  } else {
+    console.log("Webhook: pominięte zdarzenie", ev.type);
   }
   return NextResponse.json({ received: true });
 }
