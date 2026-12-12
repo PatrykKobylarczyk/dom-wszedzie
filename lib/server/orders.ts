@@ -6,6 +6,7 @@ import { createInvoice, invoicingEnabled, sendInvoiceByEmail } from "./fakturown
 import {
   sendDownloadLinks,
   sendDownloadLinksBatch,
+  sendInvoiceFailureAlert,
   sendOrderNotification,
   sendPreorderConfirmation,
 } from "./mail";
@@ -17,6 +18,7 @@ import { ORDER_SOURCE, stripe } from "./stripe";
 //   confirmation_sent_at — wysłano potwierdzenie zamówienia
 //   delivered_at         — wysłano link do pobrania
 //   seller_notified_at   — wysłano powiadomienie do sprzedawcy
+//   invoice_alert_at     — wysłano sprzedawcy alert, że faktura nie powstała
 
 type Order = {
   id: string; // id sesji Checkout
@@ -126,6 +128,23 @@ async function notifySeller(order: Order) {
   }
 }
 
+async function alertInvoiceFailure(order: Order, e: unknown) {
+  if (order.paymentIntent.metadata.invoice_alert_at) return;
+  try {
+    await sendInvoiceFailureAlert({
+      orderId: order.id,
+      paymentIntentId: order.paymentIntent.id,
+      product: order.product,
+      amountPln: order.amountPln,
+      email: order.email,
+      error: (e instanceof Error ? e.message : String(e)).replace(/api_token=[^&\s"]+/g, "api_token=***"),
+    });
+    await mark(order, { invoice_alert_at: now() });
+  } catch (err) {
+    console.error("Alert o fakturze nieudany", order.id, err);
+  }
+}
+
 // Po opłaceniu zamówienia (webhook): faktura, potem w przedsprzedaży potwierdzenie,
 // po premierze od razu link do pobrania. Błąd = Stripe ponowi webhook; nic się nie zdubluje.
 export async function handlePaidSession(sessionId: string) {
@@ -136,7 +155,15 @@ export async function handlePaidSession(sessionId: string) {
   if (!order) return;
   const meta = order.paymentIntent.metadata;
   await notifySeller(order);
-  const invoice = await ensureInvoice(order);
+  // Błąd Fakturowni nie wstrzymuje maila do klienta: wysyłamy go bez faktury,
+  // fakturę wystawi codzienna wysyłka (issueMissingInvoices), a sprzedawca dostaje alert.
+  let invoice: Awaited<ReturnType<typeof ensureInvoice>> = null;
+  try {
+    invoice = await ensureInvoice(order);
+  } catch (e) {
+    console.error("Faktura nieudana — mail do klienta bez faktury", order.id, e);
+    await alertInvoiceFailure(order, e);
+  }
   const invoiceUrl = invoice?.url;
 
   if (isPreorder() || !filesReady(order.product)) {

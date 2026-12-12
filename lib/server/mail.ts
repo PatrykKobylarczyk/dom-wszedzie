@@ -10,6 +10,7 @@ import {
 import { SELLER } from "@/lib/seller";
 import { env } from "./env";
 import { createDownloadToken } from "./downloadToken";
+import { invoicingEnabled } from "./fakturownia";
 
 // Wysyłka przez Resend (resend.com). Klucz API i adres nadawcy w zmiennych środowiskowych.
 // RESEND_API_URL tylko do testów lokalnych (atrapa API); w produkcji nieustawione.
@@ -62,10 +63,15 @@ treści cyfrowej przed upływem 14 dni od zawarcia umowy, przyjmując do wiadomo
 dostarczeniu tracisz prawo do odstąpienia od umowy.</p>`;
 }
 
-// Przycisk do faktury z Fakturowni (jeśli faktura już jest).
+// Link do faktury z Fakturowni. Gdy faktury jeszcze nie ma (Fakturownia chwilowo nie
+// przyjęła), informacja, że przyjdzie osobno — wystawi ją codzienna wysyłka.
 function invoiceBlock(invoiceUrl: string | undefined) {
-  if (!invoiceUrl) return "";
-  return `<p>Faktura do zamówienia: <a href="${esc(invoiceUrl)}" style="color:#8F3E54">zobacz i pobierz fakturę</a>.</p>`;
+  if (invoiceUrl) {
+    return `<p>Faktura do zamówienia: <a href="${esc(invoiceUrl)}" style="color:#8F3E54">zobacz i pobierz fakturę</a>.</p>`;
+  }
+  if (!invoicingEnabled()) return "";
+  return `<p>Fakturę do zamówienia wyślemy Ci osobnym mailem (z systemu Fakturownia) w ciągu doby.
+Jeśli nie dotrze, odpowiedz na tę wiadomość.</p>`;
 }
 
 export async function sendPreorderConfirmation(opts: {
@@ -198,5 +204,31 @@ export async function sendOrderNotification(opts: {
     `Nowe zamówienie: ${PRODUCTS[opts.product].name} — ${opts.amountPln} zł`,
     html,
     `seller-${opts.orderId}`,
+  );
+}
+
+// Alert dla sprzedawcy: faktura nie powstała. Klient dostał mail bez faktury;
+// codzienna wysyłka (ok. 8:05) spróbuje wystawić ją ponownie i wyśle z Fakturowni.
+export async function sendInvoiceFailureAlert(opts: {
+  orderId: string;
+  paymentIntentId: string;
+  product: ProductKey;
+  amountPln: number;
+  email: string;
+  error: string;
+}) {
+  const to = process.env.ORDER_NOTIFY_EMAIL || SELLER.email;
+  const html = layout(`<p><strong>Uwaga: faktura do zamówienia nie została wystawiona.</strong></p>
+<p>Zamówienie: ${esc(PRODUCTS[opts.product].name)} — ${opts.amountPln} zł, klient ${esc(opts.email)}.<br>
+Klient dostał potwierdzenie bez faktury. Sklep spróbuje wystawić ją ponownie przy najbliższej
+codziennej wysyłce (ok. 8:05) i Fakturownia wyśle ją klientowi mailem.</p>
+<p>Odpowiedź Fakturowni:<br><code style="font-size:13px">${esc(opts.error.slice(0, 500))}</code></p>
+<p style="font-size:14px">Jeśli błąd się powtarza (np. nieopłacony plan, zmieniony token), popraw to w Fakturowni
+albo wystaw fakturę ręcznie. <a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#8F3E54">Płatność w Stripe</a>.</p>`);
+  await send(
+    to,
+    `Faktura nie powstała: ${PRODUCTS[opts.product].name} — ${opts.amountPln} zł`,
+    html,
+    `invoice-alert-${opts.orderId}`,
   );
 }
