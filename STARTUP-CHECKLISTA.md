@@ -28,7 +28,8 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Vercel: plan **Pro**
 - [x] Vercel Production: nowe `DOWNLOAD_SECRET`, `CRON_SECRET`, `SITE_URL=https://domwszedzie.pl`, Resend, Stripe
 - [x] Vercel Production + Preview: Fakturownia (token, podstawa zwolnienia, `FAKTUROWNIA_DOMAIN=danuta-stefankiewicz`)
-- [ ] Domena **domwszedzie.pl** (home.pl) podpięta w Vercelu (`siteUrl` w `lib/seller.ts` już ustawiony)
+- [x] Domena **domwszedzie.pl** podpięta w Vercelu
+- [ ] Sprawdzić w Vercel → Domains, czy `www.domwszedzie.pl` ma status Valid (przekierowanie na domwszedzie.pl)
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
 - [x] Audiobook wychodzi razem z e-bookiem 21.12 (premiera przesunięta z 17.12 na 21.12)
@@ -36,9 +37,15 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [ ] (opcjonalnie) FAQ + mail: „Jak wygodnie słuchać audiobooka” (Apple Books, Smart AudioBook Player, VLC)
 - [x] Księgowa: VAT — sprzedaż zwolniona (ZW), faktury z Fakturowni
 - [ ] Danuta akceptuje regulamin i politykę prywatności
-- [ ] Prawdziwa płatność BLIK-iem za kilka zł + zwrot
-- [ ] Usunąć `NEXT_PUBLIC_PREMIERE_AT` oraz testowe `FILE_EBOOK_URL` i `FILE_AUDIOBOOK_URL` z Preview (jeśli zostały); nie mogą trafić do Production
-- [ ] Scalić `poprawki-v2` do `main`
+- [x] Scalić `poprawki-v2` do `main` (12.12, commit 731c62b) — sklep działa na domwszedzie.pl
+- [ ] **Test na produkcji (z Danutą), jeden zakup pakietu BLIK-iem (139 zł):**
+      1) przedsprzedaż: mail z potwierdzeniem + faktura (incognito: TRANQUILO, zw, podstawa, opłacona);
+      2) udawana premiera: przy `NEXT_PUBLIC_PREMIERE_AT` (2026-12-01…) zaznaczyć Production → Redeploy →
+         `curl` z CRON_SECRET na /api/cron/deliver (albo 8:05 następnego dnia) → mail z linkami, oba pliki się pobierają;
+      3) powrót: odznaczyć Production przy `NEXT_PUBLIC_PREMIERE_AT`, `FILE_EBOOK_URL`, `FILE_AUDIOBOOK_URL` → Redeploy →
+         strona pokazuje przedsprzedaż, 21 grudnia, 89/89/139;
+      4) zwrot w Stripe, korekta/anulowanie faktury wg księgowej
+- [ ] Preview nie działa do płatności (zmienne przestawione na Production) — naprawić tylko jeśli będzie potrzebny
 
 ## Poczta sklep@domwszedzie.pl (home.pl)
 - [x] Domena przypisana do serwera home.pl (poczta: Twój serwer, WWW: brak obsługi — strona zostaje na Vercelu)
@@ -68,8 +75,7 @@ Do zrobienia:
 - [x] Vercel (Production + Preview): `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON`, `FAKTUROWNIA_DOMAIN`
 - [x] Fakturownia: na koncie tylko jedna firma — TRANQUILO GROUP sp. z o.o. (bez `FAKTUROWNIA_DEPARTMENT_ID`)
 - [ ] Danuta: sprawdzić w Fakturowni NIP, adres i konto bankowe spółki oraz numerację faktur
-- [ ] Próbne zakupy na podglądzie (karta 4242): bez firmy i z NIP-em → sprawdzić fakturę (TRANQUILO, zw, podstawa, opłacona)
-      i link w incognito; potem usunąć faktury w Fakturowni i **usunąć 3 zmienne Fakturowni z Preview**
+- [ ] Próbna faktura — w ramach testu na produkcji (sekcja „Przed startem”)
 - [x] Od Danuty: subdomena i token API Fakturowni
 - [x] Od księgowej: podstawa zwolnienia z VAT
 - [ ] Od księgowej (do potwierdzenia): czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
@@ -77,7 +83,9 @@ Do zrobienia:
 - [x] Stripe: e-maile z potwierdzeniem płatności/paragonem i zwrotem — wyłączone (sprawdzone 10.12)
 
 ## Na premierę (21.12)
-- [ ] Pliki e-booka (i audiobooka) wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production
+- [ ] Prawdziwe pliki e-booka i audiobooka wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production (najpóźniej 20.12)
+- [ ] Rano 21.12: sprawdzić, czy maile z linkami poszły (Resend → Emails, Vercel → Logs)
+- [ ] Rolka zaplanowana na 17.12 — zmienić treść/termin (premiera 21.12)
 
 ## Po premierze
 - [ ] Odtwarzacz audiobooka na stronie (rozdziały, zapamiętane miejsce w przeglądarce, prędkość) — link z maila
