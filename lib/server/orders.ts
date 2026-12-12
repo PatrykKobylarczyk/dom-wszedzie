@@ -3,7 +3,12 @@ import type Stripe from "stripe";
 import { PRODUCTS, isPreorder, isProductKey, type ProductKey } from "@/lib/config";
 import { env } from "./env";
 import { createInvoice, invoicingEnabled, sendInvoiceByEmail } from "./fakturownia";
-import { sendDownloadLinks, sendDownloadLinksBatch, sendPreorderConfirmation } from "./mail";
+import {
+  sendDownloadLinks,
+  sendDownloadLinksBatch,
+  sendOrderNotification,
+  sendPreorderConfirmation,
+} from "./mail";
 import { ORDER_SOURCE, stripe } from "./stripe";
 
 // Zamówienia nie potrzebują osobnej bazy danych: wszystko jest w Stripe.
@@ -11,6 +16,7 @@ import { ORDER_SOURCE, stripe } from "./stripe";
 //   invoice_id, invoice_number, invoice_url — faktura z Fakturowni
 //   confirmation_sent_at — wysłano potwierdzenie zamówienia
 //   delivered_at         — wysłano link do pobrania
+//   seller_notified_at   — wysłano powiadomienie do sprzedawcy
 
 type Order = {
   id: string; // id sesji Checkout
@@ -94,6 +100,30 @@ async function ensureInvoice(order: Order): Promise<{ id: string; url: string; c
   return { id: invoice.id, url: invoice.url, created: true };
 }
 
+// Powiadomienie sprzedawcy — jako pierwsze i niezależnie od reszty, żeby o zamówieniu
+// wiedzieć także wtedy, gdy faktura albo mail do klienta się nie uda. Błąd tylko w logach.
+async function notifySeller(order: Order) {
+  if (order.paymentIntent.metadata.seller_notified_at) return;
+  try {
+    const meta = order.session.metadata;
+    await sendOrderNotification({
+      orderId: order.id,
+      paymentIntentId: order.paymentIntent.id,
+      product: order.product,
+      amountPln: order.amountPln,
+      email: order.email,
+      name: order.session.customer_details?.name || undefined,
+      company: meta?.invoice_company || undefined,
+      nip: meta?.invoice_nip || undefined,
+      paymentType: paymentType(order.paymentIntent).replace(/^card$/, "Karta"),
+      preorder: meta?.preorder === "true",
+    });
+    await mark(order, { seller_notified_at: now() });
+  } catch (e) {
+    console.error("Powiadomienie sprzedawcy nieudane", order.id, e);
+  }
+}
+
 // Po opłaceniu zamówienia (webhook): faktura, potem w przedsprzedaży potwierdzenie,
 // po premierze od razu link do pobrania. Błąd = Stripe ponowi webhook; nic się nie zdubluje.
 export async function handlePaidSession(sessionId: string) {
@@ -103,6 +133,7 @@ export async function handlePaidSession(sessionId: string) {
   const order = toOrder(session);
   if (!order) return;
   const meta = order.paymentIntent.metadata;
+  await notifySeller(order);
   const invoice = await ensureInvoice(order);
   const invoiceUrl = invoice?.url;
 

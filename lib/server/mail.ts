@@ -160,3 +160,43 @@ export async function sendDownloadLinksBatch(
   });
   if (!res.ok) throw new Error(`Resend batch ${res.status}: ${await res.text()}`);
 }
+
+// Powiadomienie sprzedawcy o nowym zamówieniu (na sklep@ albo ORDER_NOTIFY_EMAIL).
+export async function sendOrderNotification(opts: {
+  orderId: string;
+  paymentIntentId: string;
+  product: ProductKey;
+  amountPln: number;
+  email: string;
+  name?: string;
+  company?: string;
+  nip?: string;
+  paymentType: string;
+  preorder: boolean;
+}) {
+  const to = process.env.ORDER_NOTIFY_EMAIL || SELLER.email;
+  const rows: [string, string][] = [
+    ["Produkt", PRODUCTS[opts.product].name],
+    ["Kwota", `${opts.amountPln.toFixed(2).replace(".", ",")} zł`],
+    ["Płatność", opts.paymentType],
+    ["Klient", [opts.name, opts.email].filter(Boolean).join(", ")],
+    ...(opts.company ? ([["Faktura na firmę", `${opts.company}, NIP ${opts.nip ?? ""}`]] as [string, string][]) : []),
+    ["Tryb", opts.preorder ? `przedsprzedaż — pliki wyślemy ${PREMIERE_LONG}` : "po premierze — linki wysłane od razu"],
+  ];
+  const table = rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:4px 12px 4px 0;color:#6B6459">${esc(k)}</td><td style="padding:4px 0">${esc(v)}</td></tr>`,
+    )
+    .join("");
+  const html = layout(`<p><strong>Nowe zamówienie w sklepie.</strong></p>
+<table style="border-collapse:collapse;font-size:15px">${table}</table>
+<p style="font-size:14px"><a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#8F3E54">Płatność w Stripe</a>
+· faktura w Fakturowni (zakładka Faktury).</p>`);
+  await send(
+    to,
+    `Nowe zamówienie: ${PRODUCTS[opts.product].name} — ${opts.amountPln} zł`,
+    html,
+    `seller-${opts.orderId}`,
+  );
+}
