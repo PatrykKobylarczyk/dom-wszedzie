@@ -81,7 +81,9 @@ async function ensureInvoice(order: Order): Promise<{ id: string; url: string; c
   }
   const details = order.session.customer_details;
   const invoice = await createInvoice({
-    orderId: order.id,
+    // Id płatności (pi_…, ~27 znaków) — Fakturownia przyjmuje w oid najwyżej 40 znaków,
+    // a id sesji Checkout w trybie live ma ich ~66.
+    orderId: order.paymentIntent.id,
     email: order.email,
     buyerName: details?.name || order.email,
     company: order.session.metadata?.invoice_company || undefined,
