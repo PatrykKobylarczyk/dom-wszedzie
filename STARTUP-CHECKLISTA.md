@@ -18,7 +18,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] **Resend produkcyjny** (10.12): konto na `sklep@domwszedzie.pl`, domena `domwszedzie.pl`
       zweryfikowana (region Irlandia; DKIM, `send`/`rsend`, DMARC w home.pl; odbiór wyłączony),
       w Production: `RESEND_API_KEY`, `MAIL_FROM=Dom Wszędzie <sklep@domwszedzie.pl>`, `MAIL_REPLY_TO`
-- [ ] Resend: dodać Danutę do zespołu (Settings → Team)
+- [x] Resend: Danuta w zespole
 - [ ] Resend: plan darmowy ≈100 maili/dzień — przy >100 zamówieniach w przedsprzedaży
       wykupić płatny plan na miesiąc premiery
 - [x] Stripe: weryfikacja konta zakończona (10.12: Payments, Payouts, BLIK aktywne)
@@ -29,7 +29,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Vercel Production: nowe `DOWNLOAD_SECRET`, `CRON_SECRET`, `SITE_URL=https://domwszedzie.pl`, Resend, Stripe
 - [x] Vercel Production + Preview: Fakturownia (token, podstawa zwolnienia, `FAKTUROWNIA_DOMAIN=danuta-stefankiewicz`)
 - [x] Domena **domwszedzie.pl** podpięta w Vercelu
-- [ ] Sprawdzić w Vercel → Domains, czy `www.domwszedzie.pl` ma status Valid (przekierowanie na domwszedzie.pl)
+- [x] `www.domwszedzie.pl` — Valid
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
 - [x] Audiobook wychodzi razem z e-bookiem 21.12 (premiera przesunięta z 17.12 na 21.12)
@@ -41,7 +41,8 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Fakturownia: plan opłacony (API wymaga opłaconego planu)
 - [x] Test na produkcji 12.12 (e-book, karta, 89 zł): potwierdzenie + faktura doszły po poprawkach
       (webhook w formacie Thin, oid ≤ 40 znaków); powiadomienie na sklep@ działa
-- [ ] Dalsza część testu na produkcji:
+- [x] Dalsza część testu na produkcji (12.12): wysyłka linku w udawanej premierze (`sent:1`), plik pobrany; przedsprzedaż przywrócona, nowy CRON_SECRET; zamówienie testowe rozliczone
+- [x] (opis testu):
       1) przedsprzedaż: mail z potwierdzeniem + faktura (incognito: TRANQUILO, zw, podstawa, opłacona);
       2) udawana premiera: przy `NEXT_PUBLIC_PREMIERE_AT` (2026-12-01…) zaznaczyć Production → Redeploy →
          `curl` z CRON_SECRET na /api/cron/deliver (albo 8:05 następnego dnia) → mail z linkami, oba pliki się pobierają;
@@ -77,8 +78,8 @@ Do zrobienia:
 - [x] Regulamin (faktura e-mailem, zwolnienie z VAT) i polityka prywatności (Fakturownia, home.pl)
 - [x] Vercel (Production + Preview): `FAKTUROWNIA_API_TOKEN`, `FAKTUROWNIA_EXEMPT_REASON`, `FAKTUROWNIA_DOMAIN`
 - [x] Fakturownia: na koncie tylko jedna firma — TRANQUILO GROUP sp. z o.o. (bez `FAKTUROWNIA_DEPARTMENT_ID`)
-- [ ] Danuta: sprawdzić w Fakturowni NIP, adres i konto bankowe spółki oraz numerację faktur
-- [ ] Próbna faktura — w ramach testu na produkcji (sekcja „Przed startem”)
+- [x] Danuta: dane spółki i faktura testowa w Fakturowni sprawdzone
+- [x] Próbna faktura — w ramach testu na produkcji
 - [x] Od Danuty: subdomena i token API Fakturowni
 - [x] Od księgowej: podstawa zwolnienia z VAT
 - [ ] Od księgowej (do potwierdzenia): czy w przedsprzedaży faktura od razu przy płatności, czy faktury B2B (z NIP) idą do KSeF
@@ -88,7 +89,7 @@ Do zrobienia:
 ## Na premierę (21.12)
 - [ ] Prawdziwe pliki e-booka i audiobooka wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production (najpóźniej 20.12)
 - [ ] Rano 21.12: sprawdzić, czy maile z linkami poszły (Resend → Emails, Vercel → Logs)
-- [ ] Rolka zaplanowana na 17.12 — zmienić treść/termin (premiera 21.12)
+- [x] Rolka z 17.12 — poprawiona (premiera 21.12)
 
 ## Po premierze
 - [ ] Odtwarzacz audiobooka na stronie (rozdziały, zapamiętane miejsce w przeglądarce, prędkość) — link z maila
