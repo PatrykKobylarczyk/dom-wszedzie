@@ -11,11 +11,11 @@ const faqs = [
   },
   {
     q: "W jakim formacie będzie e-book?",
-    a: "[PDF / EPUB — do uzupełnienia]",
+    a: "W formacie PDF. Otworzysz go na komputerze, tablecie, telefonie i większości czytników e-booków.",
   },
   {
-    q: "Jak otrzymam audiobook?",
-    a: "[Do uzupełnienia zgodnie z wybranym systemem sprzedaży]",
+    q: "Jak otrzymam e-book lub audiobook?",
+    a: `Mailem, na adres podany przy płatności: dostaniesz link do pobrania pliku. Przy zakupie w przedsprzedaży mail przyjdzie w dniu premiery, ${PREMIERE_LONG}, a po premierze — zaraz po płatności. Link działa przez rok.`,
   },
   {
     q: "Czy mogę kupić e-book i audiobook razem?",
