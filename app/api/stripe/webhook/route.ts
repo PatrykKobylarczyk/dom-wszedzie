@@ -40,7 +40,9 @@ export async function POST(req: Request) {
     } catch (e) {
       console.error("Obsługa zamówienia nieudana", sessionId, e);
       // 500 = Stripe spróbuje ponownie później.
-      return NextResponse.json({ error: "Błąd obsługi" }, { status: 500 });
+      // Treść błędu widać w Stripe (Webhooks → Event deliveries) — ułatwia diagnozę.
+      const detail = (e instanceof Error ? e.message : String(e)).replace(/api_token=[^&\s"]+/g, "api_token=***");
+      return NextResponse.json({ error: "Błąd obsługi", detail: detail.slice(0, 500) }, { status: 500 });
     }
   } else {
     console.log("Webhook: pominięte zdarzenie", ev.type);
