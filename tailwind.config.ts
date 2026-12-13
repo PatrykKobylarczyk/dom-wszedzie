@@ -22,7 +22,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-fraunces)", "Georgia", "Times New Roman", "serif"],
+        serif: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-work-sans)", "system-ui", "sans-serif"],
         script: ["var(--font-whisper)", "Georgia", "serif"],
       },

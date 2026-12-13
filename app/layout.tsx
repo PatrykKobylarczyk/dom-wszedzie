@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Fraunces, Whisper, Work_Sans } from "next/font/google";
+import { DM_Sans, Whisper, Work_Sans } from "next/font/google";
 import "./globals.css";
 import { PREMIERE_LONG } from "@/lib/config";
 
-const fraunces = Fraunces({
+// Nagłówki i cytaty (klasa font-serif) — DM Sans, prosta czcionka bezszeryfowa.
+const dmSans = DM_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -37,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl" className={`${fraunces.variable} ${workSans.variable} ${whisper.variable}`}>
+    <html lang="pl" className={`${dmSans.variable} ${workSans.variable} ${whisper.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
