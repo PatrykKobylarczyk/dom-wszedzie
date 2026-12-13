@@ -14,7 +14,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
           <div className="kicker text-center lg:text-left">
             {preorderMode ? `Premiera ${PREMIERE_LONG}` : "Już dostępne"}
           </div>
-          <h1 className="text-center font-serif text-5xl font-medium italic leading-[1.05] text-ink md:text-6xl lg:text-left lg:text-7xl">
+          <h1 className="text-center font-script text-[80px] font-normal leading-[0.95] text-ink md:text-[104px] lg:text-left lg:text-[120px]">
             Dom
             <br />
             Wszędzie

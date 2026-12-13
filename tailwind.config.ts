@@ -24,6 +24,7 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-fraunces)", "Georgia", "Times New Roman", "serif"],
         sans: ["var(--font-work-sans)", "system-ui", "sans-serif"],
+        script: ["var(--font-whisper)", "Georgia", "serif"],
       },
       maxWidth: {
         content: "1120px",
