@@ -49,8 +49,8 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
                 <Image
                   src="/book-cover.jpg"
                   alt="Okładka książki Dom Wszędzie, Danuta Stefankiewicz"
-                  width={480}
-                  height={672}
+                  width={980}
+                  height={1388}
                   className="h-full w-full object-cover"
                   priority
                 />
