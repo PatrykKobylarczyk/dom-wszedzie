@@ -40,17 +40,18 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
           </div>
         </div>
 
-        <div className="flex flex-1 items-end justify-center gap-8">
+        <div className="relative flex flex-1 justify-center">
+          {/* Białe tło grafiki znika na kremowym dzięki mix-blend-multiply */}
           <Image
-            src="/book-3d.webp"
+            src="/book-mockup.webp"
             alt="Książka Dom Wszędzie, Danuta Stefankiewicz"
-            width={1320}
+            width={1070}
             height={1024}
-            className="h-auto w-[300px] sm:w-[360px]"
-            sizes="(min-width: 640px) 360px, 300px"
+            className="h-auto w-[320px] mix-blend-multiply sm:w-[440px] lg:w-[460px]"
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 440px, 320px"
             priority
           />
-          <div className="hidden translate-y-6 rotate-3 flex-col items-center justify-center gap-3 rounded-sm border border-line bg-white px-5 py-6 shadow-[0_30px_60px_-28px_rgba(28,24,21,0.28)] sm:flex sm:w-[180px]">
+          <div className="absolute -right-6 bottom-2 hidden rotate-3 lg:-right-20 lg:-bottom-2 flex-col items-center justify-center gap-3 rounded-sm border border-line bg-white px-5 py-6 shadow-[0_30px_60px_-28px_rgba(28,24,21,0.28)] sm:flex sm:w-[180px]">
             <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path d="M8 5v14l11-7-11-7z" fill="#C2669A" />
