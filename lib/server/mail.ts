@@ -60,7 +60,7 @@ function consentBlock(consentAt: string | undefined) {
     ? new Date(consentAt).toLocaleString("pl-PL", { timeZone: "Europe/Warsaw" })
     : "przy składaniu zamówienia";
   return `<p style="font-size:14px;color:#6B6459">Potwierdzamy, że ${esc(when)} zaakceptowałaś/eś
-<a href="${env.siteUrl()}/regulamin" style="color:#8F3E54">Regulamin</a> oraz zażądałaś/eś dostarczenia
+<a href="${env.siteUrl()}/regulamin" style="color:#9C4677">Regulamin</a> oraz zażądałaś/eś dostarczenia
 treści cyfrowej przed upływem 14 dni od zawarcia umowy, przyjmując do wiadomości, że po jej
 dostarczeniu tracisz prawo do odstąpienia od umowy.</p>`;
 }
@@ -69,7 +69,7 @@ dostarczeniu tracisz prawo do odstąpienia od umowy.</p>`;
 // przyjęła), informacja, że przyjdzie osobno — wystawi ją codzienna wysyłka.
 function invoiceBlock(invoiceUrl: string | undefined) {
   if (invoiceUrl) {
-    return `<p>Faktura do zamówienia: <a href="${esc(invoiceUrl)}" style="color:#8F3E54">zobacz i pobierz fakturę</a>.</p>`;
+    return `<p>Faktura do zamówienia: <a href="${esc(invoiceUrl)}" style="color:#9C4677">zobacz i pobierz fakturę</a>.</p>`;
   }
   if (!invoicingEnabled()) return "";
   return `<p>Fakturę do zamówienia wyślemy Ci osobnym mailem (z systemu Fakturownia) w ciągu doby.
@@ -111,7 +111,7 @@ function downloadEmail(
   const links = PRODUCTS[product].files
     .map((f: FileKey) => {
       const url = `${env.siteUrl()}/api/download?t=${createDownloadToken(orderId, f)}`;
-      return `<p><a href="${url}" style="display:inline-block;background:#B85C74;color:#fff;text-decoration:none;padding:14px 24px;border-radius:2px">Pobierz: ${esc(FILE_LABELS[f])}</a></p>`;
+      return `<p><a href="${url}" style="display:inline-block;background:#C2669A;color:#fff;text-decoration:none;padding:14px 24px;border-radius:2px">Pobierz: ${esc(FILE_LABELS[f])}</a></p>`;
     })
     .join("");
   return {
@@ -201,7 +201,7 @@ export async function sendOrderNotification(opts: {
     .join("");
   const html = layout(`<p><strong>Nowe zamówienie w sklepie.</strong></p>
 <table style="border-collapse:collapse;font-size:15px">${table}</table>
-<p style="font-size:14px"><a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#8F3E54">Płatność w Stripe</a>
+<p style="font-size:14px"><a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#9C4677">Płatność w Stripe</a>
 · faktura w Fakturowni (zakładka Faktury).</p>`);
   await send(
     to,
@@ -228,7 +228,7 @@ Klient dostał potwierdzenie bez faktury. Sklep spróbuje wystawić ją ponownie
 codziennej wysyłce (ok. 8:05) i Fakturownia wyśle ją klientowi mailem.</p>
 <p>Odpowiedź Fakturowni:<br><code style="font-size:13px">${esc(opts.error.slice(0, 500))}</code></p>
 <p style="font-size:14px">Jeśli błąd się powtarza (np. nieopłacony plan, zmieniony token), popraw to w Fakturowni
-albo wystaw fakturę ręcznie. <a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#8F3E54">Płatność w Stripe</a>.</p>`);
+albo wystaw fakturę ręcznie. <a href="https://dashboard.stripe.com/payments/${esc(opts.paymentIntentId)}" style="color:#9C4677">Płatność w Stripe</a>.</p>`);
   await send(
     to,
     `Faktura nie powstała: ${PRODUCTS[opts.product].name} — ${opts.amountPln} zł`,

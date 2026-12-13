@@ -16,9 +16,9 @@ const config: Config = {
         muted: "#6B6459",
         line: "#E8E1D8",
         accent: {
-          DEFAULT: "#B85C74",
-          deep: "#8F3E54",
-          soft: "#F4E3E8",
+          DEFAULT: "#C2669A",
+          deep: "#9C4677",
+          soft: "#F9E6EF",
         },
       },
       fontFamily: {

@@ -54,7 +54,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
           <div className="hidden translate-y-6 rotate-3 flex-col items-center justify-center gap-3 rounded-sm border border-line bg-white px-5 py-6 shadow-[0_30px_60px_-28px_rgba(28,24,21,0.28)] sm:flex sm:w-[180px]">
             <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M8 5v14l11-7-11-7z" fill="#B85C74" />
+                <path d="M8 5v14l11-7-11-7z" fill="#C2669A" />
               </svg>
             </div>
             <div className="text-center font-serif italic text-ink">Audiobook</div>

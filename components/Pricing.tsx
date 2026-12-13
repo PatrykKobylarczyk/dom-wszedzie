@@ -160,7 +160,7 @@ export default function Pricing({ preorderMode }: Props) {
               type="checkbox"
               checked={acceptTerms}
               onChange={(e) => setAcceptTerms(e.target.checked)}
-              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+              className="mt-1 h-4 w-4 flex-none accent-[#C2669A]"
             />
             <span>
               Akceptuję{" "}
@@ -179,7 +179,7 @@ export default function Pricing({ preorderMode }: Props) {
               type="checkbox"
               checked={acceptDigital}
               onChange={(e) => setAcceptDigital(e.target.checked)}
-              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+              className="mt-1 h-4 w-4 flex-none accent-[#C2669A]"
             />
             <span>
               Żądam dostarczenia treści cyfrowej przed upływem 14 dni od zawarcia umowy i przyjmuję do
@@ -191,7 +191,7 @@ export default function Pricing({ preorderMode }: Props) {
               type="checkbox"
               checked={companyInvoice}
               onChange={(e) => setCompanyInvoice(e.target.checked)}
-              className="mt-1 h-4 w-4 flex-none accent-[#B85C74]"
+              className="mt-1 h-4 w-4 flex-none accent-[#C2669A]"
             />
             <span>Chcę fakturę na firmę (z NIP-em).</span>
           </label>

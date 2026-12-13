@@ -2,7 +2,7 @@ export default function AuthorNote() {
   return (
     <section className="bg-ink px-6 py-24 md:px-16 lg:px-[120px] lg:py-36">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center text-base leading-loose text-[#C9C2B8] md:text-lg">
-        <div className="kicker text-[#C98A9D]">Od autorki</div>
+        <div className="kicker text-[#E3A3C4]">Od autorki</div>
         <p className="font-serif text-2xl italic leading-relaxed text-cream md:text-3xl">
           Nazywam się Danuta Stefankiewicz. Od 2014 roku pomagam ludziom znajdować miejsca do życia.
           Ale z czasem zrozumiałam, że znalezienie mieszkania i odnalezienie domu to nie zawsze to
@@ -48,7 +48,7 @@ export default function AuthorNote() {
           Bo być może najważniejsze w domu nie jest to, jak wygląda. Ale to, kim możemy się w nim
           stać.
         </p>
-        <p className="text-sm uppercase tracking-wider text-[#C98A9D]">Danuta Stefankiewicz</p>
+        <p className="text-sm uppercase tracking-wider text-[#E3A3C4]">Danuta Stefankiewicz</p>
         <p className="mt-4">Przeczytaj fragment i przekonaj się, czy to również Twoja historia.</p>
         <div className="flex flex-col gap-4 sm:flex-row">
           <a href="#fragment" className="btn-outline-light">
