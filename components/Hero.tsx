@@ -41,15 +41,21 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
         </div>
 
         <div className="flex flex-1 items-end justify-center gap-8">
-          <div className="w-[200px] -rotate-3 overflow-hidden rounded-sm shadow-[0_40px_70px_-30px_rgba(28,24,21,0.35)] sm:w-[240px]">
-            <Image
-              src="/book-cover.jpg"
-              alt="Okładka książki Dom Wszędzie, Danuta Stefankiewicz"
-              width={480}
-              height={672}
-              className="h-full w-full object-cover"
-              priority
-            />
+          <div className="book-scene w-[200px] sm:w-[240px]">
+            <div className="book">
+              <div className="book-back" aria-hidden />
+              <div className="book-pages" aria-hidden />
+              <div className="book-front">
+                <Image
+                  src="/book-cover.jpg"
+                  alt="Okładka książki Dom Wszędzie, Danuta Stefankiewicz"
+                  width={480}
+                  height={672}
+                  className="h-full w-full object-cover"
+                  priority
+                />
+              </div>
+            </div>
           </div>
           <div className="hidden translate-y-6 rotate-3 flex-col items-center justify-center gap-3 rounded-sm border border-line bg-white px-5 py-6 shadow-[0_30px_60px_-28px_rgba(28,24,21,0.28)] sm:flex sm:w-[180px]">
             <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent">
