@@ -43,7 +43,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
         <div className="relative flex flex-1 justify-center">
           {/* Białe tło grafiki znika na kremowym dzięki mix-blend-multiply */}
           <Image
-            src="/book-mockup.webp"
+            src="/book-mockup-v2.webp"
             alt="Książka Dom Wszędzie, Danuta Stefankiewicz"
             width={1070}
             height={1024}
