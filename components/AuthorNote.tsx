@@ -1,3 +1,5 @@
+import { AudioSampleButton } from "@/components/AudioSample";
+
 export default function AuthorNote() {
   return (
     <section className="bg-ink px-6 py-24 md:px-16 lg:px-[120px] lg:py-36">
@@ -54,12 +56,7 @@ export default function AuthorNote() {
           <a href="#fragment" className="btn-outline-light">
             Czytaj fragment
           </a>
-          <a href="#fragment-audio" className="btn-outline-light">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
-            </svg>
-            Posłuchaj fragmentu
-          </a>
+          <AudioSampleButton className="btn-outline-light" />
         </div>
       </div>
     </section>
