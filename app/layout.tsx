@@ -1,31 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Sans, Whisper, Work_Sans } from "next/font/google";
+// Czcionki są częścią projektu (pakiety @fontsource), więc build nie pobiera nic z Google Fonts.
+import "@fontsource-variable/dm-sans/wght.css"; // nagłówki i cytaty (klasa font-serif)
+import "@fontsource-variable/dm-sans/wght-italic.css";
+import "@fontsource-variable/work-sans/wght.css"; // zwykły tekst
+import "@fontsource/whisper/400.css"; // odręczny tytuł „Dom Wszędzie” (licencja OFL)
 import "./globals.css";
 import { PREMIERE_LONG } from "@/lib/config";
-
-// Nagłówki i cytaty (klasa font-serif) — DM Sans, prosta czcionka bezszeryfowa.
-const dmSans = DM_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
-
-// Odręczna czcionka tytułu „Dom Wszędzie” (Google Fonts, licencja OFL).
-const whisper = Whisper({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  variable: "--font-whisper",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Dom Wszędzie — Danuta Stefankiewicz",
@@ -38,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl" className={`${dmSans.variable} ${workSans.variable} ${whisper.variable}`}>
+    <html lang="pl">
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

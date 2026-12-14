@@ -22,9 +22,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-work-sans)", "system-ui", "sans-serif"],
-        script: ["var(--font-whisper)", "Georgia", "serif"],
+        serif: ["'DM Sans Variable'", "system-ui", "sans-serif"],
+        sans: ["'Work Sans Variable'", "system-ui", "sans-serif"],
+        script: ["Whisper", "Georgia", "serif"],
       },
       maxWidth: {
         content: "1120px",
