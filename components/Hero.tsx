@@ -52,7 +52,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
             sizes="(min-width: 1024px) 460px, (min-width: 640px) 440px, 320px"
             priority
           />
-          <AudioSample className="-mt-6 w-[200px] rotate-2 sm:absolute sm:-right-6 sm:bottom-2 sm:mt-0 sm:w-[200px] sm:rotate-3 lg:-bottom-2 lg:-right-20" />
+          <AudioSample className="-mt-6 w-[200px] -rotate-2 sm:absolute sm:-right-6 sm:bottom-2 sm:mt-0 sm:w-[200px] sm:rotate-3 lg:-bottom-2 lg:-right-20" />
         </div>
       </div>
     </section>
