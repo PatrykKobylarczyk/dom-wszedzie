@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AudioSample from "@/components/AudioSample";
 import { PREMIERE_LONG } from "@/lib/config";
 
 type Props = {
@@ -40,7 +41,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
           </div>
         </div>
 
-        <div className="relative flex flex-1 justify-center">
+        <div className="relative flex flex-1 flex-col items-center sm:flex-row sm:justify-center">
           {/* Białe tło grafiki znika na kremowym dzięki mix-blend-multiply */}
           <Image
             src="/book-mockup-v2.webp"
@@ -51,17 +52,7 @@ export default function Hero({ preorderMode, onCtaClick }: Props) {
             sizes="(min-width: 1024px) 460px, (min-width: 640px) 440px, 320px"
             priority
           />
-          <div className="absolute -right-6 bottom-2 hidden rotate-3 lg:-right-20 lg:-bottom-2 flex-col items-center justify-center gap-3 rounded-sm border border-line bg-white px-5 py-6 shadow-[0_30px_60px_-28px_rgba(28,24,21,0.28)] sm:flex sm:w-[180px]">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M8 5v14l11-7-11-7z" fill="#C2669A" />
-              </svg>
-            </div>
-            <div className="text-center font-serif italic text-ink">Audiobook</div>
-            <div className="text-center text-[11px] uppercase tracking-wider text-muted">
-              Wkrótce dostępny
-            </div>
-          </div>
+          <AudioSample className="-mt-6 w-[200px] rotate-2 sm:absolute sm:-right-6 sm:bottom-2 sm:mt-0 sm:w-[200px] sm:rotate-3 lg:-bottom-2 lg:-right-20" />
         </div>
       </div>
     </section>
