@@ -53,7 +53,12 @@ export default function AuthorNote() {
         <p className="text-sm uppercase tracking-wider text-[#E3A3C4]">Danuta Stefankiewicz</p>
         <p className="mt-4">Przeczytaj fragment i przekonaj się, czy to również Twoja historia.</p>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <a href="#fragment" className="btn-outline-light">
+          <a
+            href="/fragment-ebooka.pdf"
+            target="_blank"
+            rel="noopener"
+            className="btn-outline-light"
+          >
             Czytaj fragment
           </a>
           <AudioSampleButton className="btn-outline-light" />
