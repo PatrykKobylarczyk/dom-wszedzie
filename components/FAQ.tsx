@@ -14,6 +14,10 @@ const faqs = [
     a: "W formacie PDF. Otworzysz go na komputerze, tablecie, telefonie i większości czytników e-booków.",
   },
   {
+    q: "W jakim formacie będzie audiobook?",
+    a: "W dwóch wersjach do wyboru: M4B — jeden plik z rozdziałami, najwygodniejszy na iPhonie (Apple Books) i w aplikacjach do audiobooków — oraz MP3 podzielone na rozdziały (ZIP), które zagrają na każdym telefonie, komputerze i w samochodzie. W mailu dostaniesz linki do obu.",
+  },
+  {
     q: "Jak otrzymam e-book lub audiobook?",
     a: `Mailem, na adres podany przy płatności: dostaniesz link do pobrania pliku. Przy zakupie w przedsprzedaży mail przyjdzie w dniu premiery, ${PREMIERE_LONG}, a po premierze — zaraz po płatności. Link działa przez rok.`,
   },

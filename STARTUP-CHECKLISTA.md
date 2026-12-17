@@ -33,8 +33,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
 - [x] Ostateczne ceny w `lib/config.ts` (89/89/139, po premierze 99/99/159)
 - [x] Format e-booka: PDF (FAQ i opis e-booka w cenniku)
 - [x] Audiobook wychodzi razem z e-bookiem 21.12 (premiera przesunięta z 17.12 na 21.12)
-- [ ] Format audiobooka — rekomendacja: ZIP z MP3 podzielonymi na rozdziały (`01 - Wstęp.mp3`…); potwierdzić z Danutą, czy nagranie jest podzielone
-- [ ] (opcjonalnie) FAQ + mail: „Jak wygodnie słuchać audiobooka” (Apple Books, Smart AudioBook Player, VLC)
+- [x] Format audiobooka: dwa pliki — M4B (`FILE_AUDIOBOOK_M4B_URL`) i ZIP z MP3 w rozdziałach (`FILE_AUDIOBOOK_URL`); FAQ i mail opisują, który wybrać
 - [x] Księgowa: VAT — sprzedaż zwolniona (ZW), faktury z Fakturowni
 - [ ] Danuta akceptuje regulamin i politykę prywatności
 - [x] Scalić `poprawki-v2` do `main` (12.12, commit 731c62b) — sklep działa na domwszedzie.pl
@@ -46,7 +45,7 @@ Płatność → potwierdzenie → wysyłka w dniu premiery (cron) → zakup po p
       1) przedsprzedaż: mail z potwierdzeniem + faktura (incognito: TRANQUILO, zw, podstawa, opłacona);
       2) udawana premiera: przy `NEXT_PUBLIC_PREMIERE_AT` (2026-12-01…) zaznaczyć Production → Redeploy →
          `curl` z CRON_SECRET na /api/cron/deliver (albo 8:05 następnego dnia) → mail z linkami, oba pliki się pobierają;
-      3) powrót: odznaczyć Production przy `NEXT_PUBLIC_PREMIERE_AT`, `FILE_EBOOK_URL`, `FILE_AUDIOBOOK_URL` → Redeploy →
+      3) powrót: odznaczyć Production przy `NEXT_PUBLIC_PREMIERE_AT`, `FILE_EBOOK_URL`, `FILE_AUDIOBOOK_URL`, `FILE_AUDIOBOOK_M4B_URL` → Redeploy →
          strona pokazuje przedsprzedaż, 21 grudnia, 89/89/139;
       4) zwrot w Stripe, korekta/anulowanie faktury wg księgowej
 - [ ] Preview nie działa do płatności (zmienne przestawione na Production) — naprawić tylko jeśli będzie potrzebny
@@ -87,7 +86,7 @@ Do zrobienia:
 - [x] Stripe: e-maile z potwierdzeniem płatności/paragonem i zwrotem — wyłączone (sprawdzone 10.12)
 
 ## Na premierę (21.12)
-- [ ] Prawdziwe pliki e-booka i audiobooka wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` w Production (najpóźniej 20.12)
+- [ ] Prawdziwe pliki e-booka i audiobooka wgrane, `FILE_EBOOK_URL` / `FILE_AUDIOBOOK_URL` (ZIP z MP3) / `FILE_AUDIOBOOK_M4B_URL` w Production (najpóźniej 20.12). Bez któregokolwiek z nich wysyłka tego produktu czeka
 - [ ] Rano 21.12: sprawdzić, czy maile z linkami poszły (Resend → Emails, Vercel → Logs)
 - [x] Rolka z 17.12 — poprawiona (premiera 21.12)
 

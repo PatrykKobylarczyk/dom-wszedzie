@@ -114,12 +114,20 @@ function downloadEmail(
       return `<p><a href="${url}" style="display:inline-block;background:#C2669A;color:#fff;text-decoration:none;padding:14px 24px;border-radius:2px">Pobierz: ${esc(FILE_LABELS[f])}</a></p>`;
     })
     .join("");
+  const hasAudio = PRODUCTS[product].files.includes("audiobook_m4b");
+  const audioHint = hasAudio
+    ? `<p style="font-size:14px;color:#6B6459">Audiobook jest w dwóch wersjach — wybierz jedną albo pobierz obie.
+<strong>M4B</strong> to jeden plik z rozdziałami, który pamięta, gdzie skończysz słuchać — najwygodniejszy
+na iPhonie (otworzy się w Apple Books) i w aplikacjach do audiobooków na Androidzie.
+<strong>MP3 w rozdziałach</strong> zagra wszędzie: na każdym telefonie, komputerze i w samochodzie.</p>`
+    : "";
   return {
     subject: "Twój „Dom Wszędzie” — link do pobrania",
     html: layout(`
 <p>„Dom Wszędzie” jest już Twój.</p>
-<p>Poniżej link do pobrania. Link działa przez rok, więc możesz wrócić do tego maila później.</p>
+<p>Poniżej ${PRODUCTS[product].files.length > 1 ? "linki" : "link"} do pobrania. Działają przez rok, więc możesz wrócić do tego maila później.</p>
 ${links}
+${audioHint}
 <p>Miłej lektury — i niech to będzie początek miejsca, w którym naprawdę czujesz się u siebie.</p>
 ${invoiceBlock(invoiceUrl)}
 <p style="font-size:14px;color:#6B6459">Numer zamówienia: ${esc(orderId.slice(-12))}</p>

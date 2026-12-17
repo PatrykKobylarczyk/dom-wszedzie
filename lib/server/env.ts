@@ -1,4 +1,5 @@
 import "server-only";
+import { FILE_ENV, type FileKey } from "@/lib/config";
 
 // Zmienne środowiskowe ustawiane w Vercelu (Settings → Environment Variables).
 // Opis każdej w .env.example.
@@ -17,8 +18,7 @@ export const env = {
   siteUrl: () => required("SITE_URL").replace(/\/$/, ""),
   downloadSecret: () => required("DOWNLOAD_SECRET"),
   cronSecret: () => required("CRON_SECRET"),
-  fileUrl: (key: "ebook" | "audiobook") =>
-    process.env[key === "ebook" ? "FILE_EBOOK_URL" : "FILE_AUDIOBOOK_URL"] || null,
+  fileUrl: (key: FileKey) => process.env[FILE_ENV[key]] || null,
   // Ile maili z plikami wysłać w jednym przebiegu wysyłki (limit planu Resend).
   deliveryBatch: () => Number(process.env.DELIVERY_BATCH_SIZE || 300),
 };

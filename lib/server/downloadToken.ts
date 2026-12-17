@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
-import type { FileKey } from "@/lib/config";
+import { isFileKey, type FileKey } from "@/lib/config";
 import { env } from "./env";
 
 // Podpisany link do pobrania: kto ma link z maila, może pobrać plik.
@@ -28,7 +28,7 @@ export function verifyDownloadToken(
   const given = Buffer.from(signature);
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
   const [orderId, file, exp] = payload.split(".");
-  if (file !== "ebook" && file !== "audiobook") return null;
+  if (!isFileKey(file)) return null;
   if (!orderId || Number(exp) * 1000 < now) return null;
   return { orderId, file };
 }

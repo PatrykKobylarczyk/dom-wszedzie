@@ -22,20 +22,34 @@ export const PRICES = {
 export type ProductKey = keyof typeof PRICES;
 
 // Nazwy produktów (na stronie płatności i w mailach) i pliki, które dostaje kupujący.
-// "ebook" i "audiobook" to klucze plików ustawianych w zmiennych środowiskowych
-// FILE_EBOOK_URL i FILE_AUDIOBOOK_URL (patrz .env.example).
+// Klucze plików odpowiadają zmiennym środowiskowym z FILE_ENV (patrz .env.example).
 export const PRODUCTS: Record<ProductKey, { name: string; files: FileKey[] }> = {
   ebook: { name: "„Dom Wszędzie” — e-book", files: ["ebook"] },
-  audiobook: { name: "„Dom Wszędzie” — audiobook", files: ["audiobook"] },
-  bundle: { name: "„Dom Wszędzie” — e-book + audiobook", files: ["ebook", "audiobook"] },
+  audiobook: { name: "„Dom Wszędzie” — audiobook", files: ["audiobook_m4b", "audiobook"] },
+  bundle: {
+    name: "„Dom Wszędzie” — e-book + audiobook",
+    files: ["ebook", "audiobook_m4b", "audiobook"],
+  },
 };
 
-export type FileKey = "ebook" | "audiobook";
+export type FileKey = "ebook" | "audiobook" | "audiobook_m4b";
+
+// "audiobook" to ZIP z MP3 podzielonymi na rozdziały, "audiobook_m4b" to jeden plik M4B.
+export const FILE_ENV: Record<FileKey, string> = {
+  ebook: "FILE_EBOOK_URL",
+  audiobook: "FILE_AUDIOBOOK_URL",
+  audiobook_m4b: "FILE_AUDIOBOOK_M4B_URL",
+};
 
 export const FILE_LABELS: Record<FileKey, string> = {
-  ebook: "E-book „Dom Wszędzie”",
-  audiobook: "Audiobook „Dom Wszędzie”",
+  ebook: "E-book „Dom Wszędzie” (PDF)",
+  audiobook_m4b: "Audiobook — M4B (iPhone, aplikacje do audiobooków)",
+  audiobook: "Audiobook — MP3 w rozdziałach (ZIP)",
 };
+
+export function isFileKey(v: unknown): v is FileKey {
+  return typeof v === "string" && v in FILE_ENV;
+}
 
 export function isPreorder(now: Date = new Date()): boolean {
   return now.getTime() < PREMIERE_AT.getTime();
